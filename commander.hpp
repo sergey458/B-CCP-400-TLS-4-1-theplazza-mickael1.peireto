@@ -11,7 +11,14 @@
 #include <iostream>
 #include <string>
 #include <vector>
+#include <map>
 #include <thread>
+
+struct MyCommand {
+    int nbr;
+    std::string size;
+    std::string type;
+};
 
 class commander {
     public:
@@ -21,6 +28,8 @@ class commander {
         ~commander();
     protected:
     private:
+        std::vector<MyCommand> commands;
+        std::vector<std::pair<int, int>, std::string> vector;
         std::string command;
         //std::map<std::string, int, int> mymap;
 };

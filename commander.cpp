@@ -38,28 +38,49 @@ bool commander::isValid(std::string command) {
     std::vector<std::string> v = split(command, " ");
     if (v.size() % 3 != 0)
         return false;
+    MyCommand c;
     for (int i = 0; i < v.size(); i += 3) {
         if (containsOnlyLetters(v[i]) == false)
             return false;
+        c.type = v[i];
         if (v[i + 1] != "S" && v[i + 1] != "M" & v[i + 1] != "L" && v[i + 1] != "XL" && v[i + 1] != "XXL")
             return false;
+        c.size = v[i + 1];
         if (v[i + 2][0] != 'x')
             return false;
         if (isdigit(v[i + 2][1]) == false)
             return false;
+        if (v[i + 2].size() == 2) {
+            c.nbr = v[i + 2][1] - '0';
+        }
         if (v[i + 2].size() > 2) {
+            if (v[i + 2][2] == ';' && v[i + 2].size() == 3) {
+                c.nbr = v[i + 2][1] - '0';
+                commands.push_back(c);
+                continue;
+            }
             if (isdigit(v[i + 2][2]) == false)
                 return false;
         }
+        c.nbr = (v[i + 2][1] - '0') * 10 + (v[i + 2][2] - '0');
+        if (v[i + 2].size() == 4)
+            if (v[i + 2][3] == ';') {
+                commands.push_back(c);
+                continue;
+            }
         if (v[i + 2].size() > 4)
             return false;
+        
     }
+    commands.push_back(c);
+    return true;
 }
 
 std::string commander::getCommand()
 {
     getline(std::cin, command);
     this->isValid(command);
+    return command;
 }
 
 commander::commander()
