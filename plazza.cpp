@@ -25,6 +25,12 @@ int main(int ac, char **av)
     if (checkargs(ac, av) == 84)
         return (84);
     receiver receiver;
+    commander commander;
+    std::thread commander_thread([&]() {
+        while (true) {
+            commander.getCommand();
+        }
+    });
     std::thread receiver_thread([&]() {
         while (true) {
         }

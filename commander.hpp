@@ -15,10 +15,13 @@
 
 class commander {
     public:
-        commander(std::string array);
+        commander();
+        std::string getCommand();
+        bool isValid(std::string command);
         ~commander();
     protected:
     private:
+        std::string command;
         //std::map<std::string, int, int> mymap;
 };
 
