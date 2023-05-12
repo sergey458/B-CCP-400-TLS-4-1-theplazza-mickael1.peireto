@@ -5,10 +5,16 @@
 ** commander
 */
 
-#include <iostream>
-#include <sstream>
 #include <vector>
 #include "commander.hpp"
+
+commander::~commander()
+{
+}
+
+commander::commander()
+{
+}
 
 std::vector<std::string> split(std::string s, std::string delimiter) {
     size_t pos_start = 0, pos_end, delim_len = delimiter.length();
@@ -25,7 +31,7 @@ std::vector<std::string> split(std::string s, std::string delimiter) {
     return res;
 }
 
-bool containsOnlyLetters(const std::string& str) {
+bool containsOnlyLetters(const std::string str) {
     for (const auto& c : str) {
         if (!isalpha(c)) {
             return false;
@@ -76,13 +82,13 @@ bool commander::isValid(std::string command) {
     return true;
 }
 
-std::string commander::getCommand()
+void commander::getCommand()
 {
-    getline(std::cin, command);
-    this->isValid(command);
-    return command;
-}
 
-commander::commander()
-{
+    std::thread commander_thread([&]() {
+        while (true) {
+            getline(std::cin, command);
+            this->isValid(command);
+        }
+    });
 }

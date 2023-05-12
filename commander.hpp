@@ -23,15 +23,13 @@ struct MyCommand {
 class commander {
     public:
         commander();
-        std::string getCommand();
+        void getCommand();
         bool isValid(std::string command);
         ~commander();
     protected:
     private:
         std::vector<MyCommand> commands;
-        std::vector<std::pair<int, int>, std::string> vector;
         std::string command;
-        //std::map<std::string, int, int> mymap;
 };
 
 #endif /* !COMMANDER_HPP_ */

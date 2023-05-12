@@ -26,14 +26,10 @@ int main(int ac, char **av)
         return (84);
     receiver receiver;
     commander commander;
-    std::thread commander_thread([&]() {
-        while (true) {
-            commander.getCommand();
-        }
-    });
-    std::thread receiver_thread([&]() {
-        while (true) {
-        }
-    });
+
+    //Thread for commander with getline
+    commander.getCommand();
+    //Thread for receiver with getline
+    receiver.receiveThread();
     return (0);
 }

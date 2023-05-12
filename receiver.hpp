@@ -17,6 +17,7 @@
 class receiver {
     public:
         receiver();
+        void receiveThread();
         ~receiver();
     protected:
     private:

@@ -5,7 +5,10 @@
 ## Makefile
 ##
 
-SRC = plazza.cpp
+SRC = 	plazza.cpp	\
+		commander.cpp	\
+		receiver.cpp	\
+
 OBJ = $(SRC:.cpp=.o)
 EXEC = plazza
 
