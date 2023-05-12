@@ -11,6 +11,7 @@ void receiver::receiveThread()
 {
     std::thread receiver_thread([&]() {
         while (true) {
+            std::cout << "receiver thread" << std::endl;
         }
     });
 }

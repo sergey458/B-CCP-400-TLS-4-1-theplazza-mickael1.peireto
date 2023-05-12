@@ -24,12 +24,14 @@ int main(int ac, char **av)
 {
     if (checkargs(ac, av) == 84)
         return (84);
-    receiver receiver;
-    commander commander;
+    receiver *rcv = new receiver();
+    commander *cmd = new commander();
 
     //Thread for commander with getline
-    commander.getCommand();
+    std::thread cmd_thread = cmd->commandThread();
     //Thread for receiver with getline
-    receiver.receiveThread();
+    cmd_thread.join();
+
+
     return (0);
 }

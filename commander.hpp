@@ -23,13 +23,12 @@ struct MyCommand {
 class commander {
     public:
         commander();
-        void getCommand();
+        std::thread commandThread();
         bool isValid(std::string command);
         ~commander();
     protected:
     private:
         std::vector<MyCommand> commands;
-        std::string command;
 };
 
 #endif /* !COMMANDER_HPP_ */

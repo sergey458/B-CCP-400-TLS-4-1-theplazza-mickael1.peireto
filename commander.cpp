@@ -82,13 +82,15 @@ bool commander::isValid(std::string command) {
     return true;
 }
 
-void commander::getCommand()
+std::thread commander::commandThread()
 {
-
     std::thread commander_thread([&]() {
         while (true) {
+            std::string command = "";
             getline(std::cin, command);
-            this->isValid(command);
+            std::cout << this->isValid(command) << std::endl;
         }
     });
+
+    return commander_thread;
 }
