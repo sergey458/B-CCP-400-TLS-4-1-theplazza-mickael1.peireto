@@ -69,11 +69,14 @@ bool commander::isValid(std::string command) {
                 return false;
         }
         c.nbr = (v[i + 2][1] - '0') * 10 + (v[i + 2][2] - '0');
-        if (v[i + 2].size() == 4)
+        if (v[i + 2].size() == 4) {
             if (v[i + 2][3] == ';') {
                 commands.push_back(c);
                 continue;
+            } else {
+                return false;
             }
+        }
         if (v[i + 2].size() > 4)
             return false;
         
