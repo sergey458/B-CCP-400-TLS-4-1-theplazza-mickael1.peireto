@@ -7,6 +7,7 @@
 
 #include <iostream>
 #include "receiver.hpp"
+#include <semaphore.h>
 #include "commander.hpp"
 
 int checkargs(int ac, char **av)
@@ -24,14 +25,18 @@ int main(int ac, char **av)
 {
     if (checkargs(ac, av) == 84)
         return (84);
-    receiver *rcv = new receiver();
     commander *cmd = new commander();
+    receiver *rcv = new receiver(cmd);
 
-    //Thread for commander with getline
-    std::thread cmd_thread = cmd->commandThread();
-    //Thread for receiver with getline
+    sem_t command_dispatcher;
+    sem_init(&command_dispatcher, 0, 0);
+
+    std::thread cmd_thread = cmd->commandThread(command_dispatcher);
+    std::thread rcv_thread = rcv->receiveThread(command_dispatcher);
+
+    rcv_thread.join();
     cmd_thread.join();
-
+    sem_destroy(&command_dispatcher);
 
     return (0);
 }

@@ -6,17 +6,19 @@
 */
 
 #include "receiver.hpp"
+#include <semaphore.h>
 
-void receiver::receiveThread()
+void receiver::receiveThread(sem_t &command_dispatcher)
 {
     std::thread receiver_thread([&]() {
         while (true) {
             std::cout << "receiver thread" << std::endl;
+            sem_wait(&command_dispatcher);
         }
     });
 }
 
-receiver::receiver()
+receiver::receiver(commander *cmd) : cmd(cmd)
 {
 }
 

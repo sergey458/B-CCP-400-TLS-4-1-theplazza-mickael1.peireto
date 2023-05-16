@@ -13,13 +13,17 @@
 #include <vector>
 #include <thread>
 #include <mutex>
+#include <semaphore.h>
+#include "commander.hpp"
 
 class receiver {
     public:
-        receiver();
-        void receiveThread();
+        receiver(commander *cmd): cmd(cmd) {};
+        std::thread receiveThread(sem_t &command_dispatcher);
         ~receiver();
     protected:
+    private:
+        commander *cmd;
     private:
 };
 

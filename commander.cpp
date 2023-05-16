@@ -7,6 +7,7 @@
 
 #include <vector>
 #include "commander.hpp"
+#include  <semaphore.h>
 
 commander::~commander()
 {
@@ -85,13 +86,19 @@ bool commander::isValid(std::string command) {
     return true;
 }
 
-std::thread commander::commandThread()
+std::thread commander::commandThread(sem_t &command_dispatcher)
 {
     std::thread commander_thread([&]() {
         while (true) {
             std::string command = "";
             getline(std::cin, command);
-            std::cout << this->isValid(command) << std::endl;
+            if(this->isValid(command) == false) {
+                std::cout << "Commande invalide" << std::endl;
+                continue;
+            } else {
+                sem_post(&command_dispatcher);
+                std::cout << "Commande valide envoie en cuisine" << std::endl;
+            }
         }
     });
 

@@ -13,6 +13,8 @@
 #include <vector>
 #include <map>
 #include <thread>
+#include <mutex>
+#include <semaphore.h>
 
 struct MyCommand {
     int nbr;
@@ -23,7 +25,7 @@ struct MyCommand {
 class commander {
     public:
         commander();
-        std::thread commandThread();
+        std::thread commandThread(sem_t &command_dispatcher);
         bool isValid(std::string command);
         ~commander();
     protected:
