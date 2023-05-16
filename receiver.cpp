@@ -8,7 +8,7 @@
 #include "receiver.hpp"
 #include <semaphore.h>
 
-void receiver::receiveThread(sem_t &command_dispatcher)
+std::thread receiver::receiveThread(sem_t &command_dispatcher)
 {
     std::thread receiver_thread([&]() {
         while (true) {
@@ -16,10 +16,7 @@ void receiver::receiveThread(sem_t &command_dispatcher)
             sem_wait(&command_dispatcher);
         }
     });
-}
-
-receiver::receiver(commander *cmd) : cmd(cmd)
-{
+    return (receiver_thread);
 }
 
 receiver::~receiver()
