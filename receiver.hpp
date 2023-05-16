@@ -24,6 +24,9 @@ class receiver {
     protected:
     private:
         commander *cmd;
+        std::vector<std::pair<std::thread, std::thread>> communications;
+        int current_id = 0;
+
     private:
 };
 
