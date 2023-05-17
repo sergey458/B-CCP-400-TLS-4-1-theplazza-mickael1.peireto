@@ -8,17 +8,21 @@
 SRC = 	plazza.cpp	\
 		commander.cpp	\
 		receiver.cpp	\
+		fakekitchen.cpp	\
+
+FLAGS = -lrt -pthread
 
 OBJ = $(SRC:.cpp=.o)
+
 EXEC = plazza
 
 all: $(EXEC)
 
 $(EXEC): $(OBJ)
-	g++ $^ -o $@ -pthread
+	g++ $(FLAGS) $^ -o $(EXEC) -pthread
 
 %.o: %.cpp
-	g++ -c $< -o $@
+	g++ $(FLAGS) -c $< -o $@
 
 clean:
 	rm -f $(OBJ)
