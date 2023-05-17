@@ -30,6 +30,7 @@ class commander {
         ~commander();
     protected:
     private:
+        std::thread commander_thread;
         std::vector<MyCommand> commands;
 };
 

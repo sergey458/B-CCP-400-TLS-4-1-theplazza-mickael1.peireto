@@ -25,8 +25,12 @@ int main(int ac, char **av)
 {
     if (checkargs(ac, av) == 84)
         return (84);
+    int cooks = atoi(av[1]);
+    int time = atoi(av[0]);
+    int stock = atoi(av[2]);
+
     commander *cmd = new commander();
-    receiver *rcv = new receiver(cmd);
+    receiver *rcv = new receiver(cmd, cooks, stock);
 
     sem_t command_dispatcher;
     sem_init(&command_dispatcher, 0, 0);
@@ -38,5 +42,7 @@ int main(int ac, char **av)
     cmd_thread.join();
     sem_destroy(&command_dispatcher);
 
+    delete(cmd);
+    delete(rcv);
     return (0);
 }
