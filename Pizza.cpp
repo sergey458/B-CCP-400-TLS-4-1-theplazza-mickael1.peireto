@@ -1,0 +1,158 @@
+/*
+** EPITECH PROJECT, 2023
+** class Pizza
+** File description:
+** class Pizza
+*/
+#include "Pizza.hpp"
+
+Pizza::Pizza(PizzaType _pizzaType, PizzaSize _pizzaSize)
+{
+    this->pizzaType = _pizzaType;
+    this->pizzaSize = _pizzaSize;
+
+    if (this->pizzaType == 1) {
+        this->dough = 1;
+        this->tomato = 1;
+        this->gruyere = 1;
+        this->ham = 0;
+        this->mushrooms = 0;
+        this->steak = 0;
+        this->eggplant = 0;
+        this->goat_cheese = 0;
+    }
+    if (this->pizzaType == 2) {
+        this->dough = 1;
+        this->tomato = 1;
+        this->gruyere = 1;
+        this->ham = 1;
+        this->mushrooms = 1;
+        this->steak = 0;
+        this->eggplant = 0;
+        this->goat_cheese = 0;
+    }
+    if (this->pizzaType == 4) {
+        this->dough = 1;
+        this->tomato = 1;
+        this->gruyere = 1;
+        this->ham = 0;
+        this->mushrooms = 0;
+        this->steak = 1;
+        this->eggplant = 0;
+        this->goat_cheese = 0;
+    }
+    if (this->pizzaType == 8) {
+        this->dough = 1;
+        this->tomato = 1;
+        this->gruyere = 0;
+        this->ham = 0;
+        this->mushrooms = 0;
+        this->steak = 0;
+        this->eggplant = 1;
+        this->goat_cheese = 1;
+    }
+}
+
+Pizza::~Pizza()
+{
+
+}
+
+int Pizza::get_PizzaType(void)
+{
+    return this->pizzaType;
+}
+
+int Pizza::get_PizzaSize(void)
+{
+    return this->pizzaSize;
+}
+
+int Pizza::get_seconds_to_prepare1(void)
+{
+    return this->seconds_to_prepare1;
+}
+
+
+
+void Pizza::set_dough(int _dough)
+{
+    dough = _dough;
+}
+
+void Pizza::set_tomato(int _tomato)
+{
+    tomato = _tomato;
+}
+
+void Pizza::set_gruyere(int _gruyere)
+{
+    gruyere = _gruyere;
+}
+
+void Pizza::set_ham(int _ham)
+{
+    ham = _ham;
+}
+
+void Pizza::set_mushrooms(int _mushrooms)
+{
+    mushrooms = _mushrooms;
+}
+
+void Pizza::set_steak(int _steak)
+{
+    steak = _steak;
+}
+
+void Pizza::set_eggplant(int _eggplant)
+{
+    eggplant = _eggplant;
+}
+
+void Pizza::set_goat_cheese(int _goat_cheese)
+{
+    goat_cheese = _goat_cheese;
+}
+
+
+
+int Pizza::get_dough(void)
+{
+    return this->dough;
+}
+
+int Pizza::get_tomato(void)
+{
+    return this->tomato;
+}
+
+int Pizza::get_gruyere(void)
+{
+    return this->gruyere;
+}
+
+int Pizza::get_ham(void)
+{
+    return this->ham;
+}
+
+int Pizza::get_mushrooms(void)
+{
+    return this->mushrooms;
+}
+
+int Pizza::get_steak(void)
+{
+    return this->steak;
+}
+
+int Pizza::get_eggplant(void)
+{
+    return this->eggplant;
+}
+
+int Pizza::get_goat_cheese(void)
+{
+    return this->goat_cheese;
+}
