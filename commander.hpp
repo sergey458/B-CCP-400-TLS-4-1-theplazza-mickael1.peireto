@@ -15,6 +15,7 @@
 #include <thread>
 #include <mutex>
 #include <semaphore.h>
+#include "communicator.hpp"
 
 struct MyCommand {
     int nbr;
@@ -22,15 +23,21 @@ struct MyCommand {
     std::string type;
 };
 
+
 class commander {
     public:
         commander();
         std::thread commandThread(sem_t &command_dispatcher);
         bool isValid(std::string command);
+        void create_kitchen();
         ~commander();
     protected:
     private:
+        int current_kitchen_id = 0;
         std::vector<MyCommand> commands;
+        std::vector<communicator> communicators;
 };
+
+
 
 #endif /* !COMMANDER_HPP_ */

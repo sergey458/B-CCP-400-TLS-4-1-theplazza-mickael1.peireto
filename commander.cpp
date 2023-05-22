@@ -5,8 +5,12 @@
 ** commander
 */
 
+#include <cstdlib>
+#include <sched.h>
 #include <vector>
 #include "commander.hpp"
+#include "communicator.hpp"
+#include "fakekitchen.hpp"
 #include  <semaphore.h>
 
 commander::~commander()
@@ -103,4 +107,21 @@ std::thread commander::commandThread(sem_t &command_dispatcher)
     });
 
     return commander_thread;
+}
+
+communicator init_communicator(int id)
+{
+
+}
+
+void commander::create_kitchen()
+{
+    this->current_kitchen_id += 1;
+    pid_t pid = fork();
+    if (pid == 0) {
+        auto FakeKitchen(this->current_kitchen_id);
+        exit(0);
+    } else {
+        this->communicators.push_back(init_communicator(this->current_kitchen_id));
+    }
 }

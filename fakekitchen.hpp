@@ -16,10 +16,9 @@ class FakeKitchen {
         ~FakeKitchen();
         void receive_message();
         void handle_message();
-
         void send_message();
-        
         void run();
+
     protected:
     private:
         //Kitchen id
