@@ -24,14 +24,16 @@
 class communicator {
     public:
         communicator(int id);
-        ~communicator();
+        ~communicator() = default;
         void send(std::string message);
         std::string receive();
+        int get_id();
     protected:
     private:
         mqd_t mq_R_TO_K;
         mqd_t mq_K_TO_R;
 
+        bool is_open;
 
         //Kitchen id
         int id_;

@@ -21,6 +21,9 @@ class FakeKitchen {
 
     protected:
     private:
+        //Bool has to close
+        bool has_to_close = false;
+
         //Kitchen id
         int id_;
 

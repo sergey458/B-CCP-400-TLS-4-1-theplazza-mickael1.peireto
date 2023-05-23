@@ -5,6 +5,7 @@
 ** communicator
 */
 
+#include <cmath>
 #include <mqueue.h>
 #include <string.h>
 #include <iostream>
@@ -21,7 +22,7 @@
 
 communicator::communicator(int id)
 {
-    id_ = id;
+    this->id_ = id;
     if (this->id_ > 9999) {
         std::cout << "Kitchen id is too big" << std::endl;
         exit(84); //We should throw an exception
@@ -35,14 +36,9 @@ communicator::communicator(int id)
 	attr.mq_msgsize = 1024;
 	attr.mq_curmsgs = 0;
 
-    mq_R_TO_K = mq_open(this->R_TO_K, O_CREAT | O_RDONLY, 0644, &attr);
-    mq_K_TO_R = mq_open(this->K_TO_R, O_RDONLY);
-}
-
-communicator::~communicator()
-{
-    mq_unlink(this->R_TO_K);
-    mq_unlink(this->K_TO_R);
+    this->mq_R_TO_K = mq_open(this->R_TO_K, O_CREAT | O_WRONLY, 0644, &attr);
+    this->mq_K_TO_R = mq_open(this->K_TO_R, O_RDONLY);
+    this->is_open = true;
 }
 
 std::string communicator::receive()
@@ -50,17 +46,27 @@ std::string communicator::receive()
     char buffer[1024 + 1];
     int returned;
 
-    returned = mq_receive(mq_K_TO_R, buffer, 1025, NULL);
+    returned = mq_receive(mq_K_TO_R, buffer, 1024, NULL);
     if (returned != -1) {
         std::cout << "[DEBUG] Kitchen n°" << id_ << " received: " << buffer << std::endl;
         this->R_message_ = buffer;
+        if (this->R_message_ == "exit") {
+            this->is_open = false;
+        }
         return this->R_message_;
     } else {
         return "";
     }
 }
 
+int communicator::get_id()
+{
+    return this->id_;
+}
+
 void communicator::send(std::string message)
 {
+    std::cout << "[DEBUG] Kitchen n°" << id_ << " sent: " << message << std::endl;
+    std::cout << "communicator send:" <<R_TO_K << std::endl;
     mq_send(mq_R_TO_K, message.c_str(), 1024, 0);
 }

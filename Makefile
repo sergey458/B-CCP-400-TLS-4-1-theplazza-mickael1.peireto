@@ -9,6 +9,7 @@ SRC = 	plazza.cpp	\
 		commander.cpp	\
 		receiver.cpp	\
 		fakekitchen.cpp	\
+		communicator.cpp	\
 
 FLAGS = -lrt -pthread
 

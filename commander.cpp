@@ -6,6 +6,7 @@
 */
 
 #include <cstdlib>
+#include <memory>
 #include <sched.h>
 #include <vector>
 #include "commander.hpp"
@@ -109,9 +110,33 @@ std::thread commander::commandThread(sem_t &command_dispatcher)
     return commander_thread;
 }
 
-communicator init_communicator(int id)
+std::unique_ptr<communicator> init_communicator(int id)
 {
+    std::unique_ptr<communicator> comm = std::make_unique<communicator>(id);
+    return comm;
+}
 
+void commander::message_to_all(std::string message)
+{
+    for (int i = 0; i < this->communicators.size(); i++) {
+        this->communicators[i]->send(message);
+    }
+}
+
+void commander::message_to_one(std::string message, int id)
+{
+    for (int i = 0; i < this->communicators.size(); i++) {
+        if (this->communicators[i]->get_id() == id) {
+            this->communicators[i]->send(message);
+        }
+    }
+}
+
+void commander::receive_from_all()
+{
+    for (int i = 0; i < this->communicators.size(); i++) {
+        std::cout << "Kitchen n°" << this->communicators[i]->get_id() << " received: " << this->communicators[i]->receive() << std::endl;
+    }
 }
 
 void commander::create_kitchen()
@@ -119,7 +144,10 @@ void commander::create_kitchen()
     this->current_kitchen_id += 1;
     pid_t pid = fork();
     if (pid == 0) {
-        auto FakeKitchen(this->current_kitchen_id);
+        std::cout << "Kitchen n°" << this->current_kitchen_id << " created" << std::endl;
+        FakeKitchen FakeKitchen_n(this->current_kitchen_id);
+        FakeKitchen_n.run();
+        std::cout << "Kitchen n°" << this->current_kitchen_id << " destroyed" << std::endl;
         exit(0);
     } else {
         this->communicators.push_back(init_communicator(this->current_kitchen_id));

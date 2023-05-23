@@ -30,12 +30,17 @@ class commander {
         std::thread commandThread(sem_t &command_dispatcher);
         bool isValid(std::string command);
         void create_kitchen();
+        void get_status();
+        void message_to_all(std::string message);
+        void message_to_one(std::string message, int id);
+        void receive_from_all();
         ~commander();
     protected:
     private:
         int current_kitchen_id = 0;
         std::vector<MyCommand> commands;
-        std::vector<communicator> communicators;
+        std::vector<std::unique_ptr<communicator>> communicators;
+
 };
 
 

@@ -15,6 +15,7 @@
 #include <stdio.h>
 #include <fcntl.h>
 #include <sys/stat.h>
+#include <thread>
 
 FakeKitchen::FakeKitchen(int id)
 {
@@ -37,19 +38,23 @@ void FakeKitchen::receive_message()
 	char buffer[1024 + 1];
 	int returned;
 
+	std::cout << "Listening to " <<this->R_TO_K << std::endl;
 	mq = mq_open(this->R_TO_K,O_RDONLY);
 	if (mq == -1) {
 		std::cout << "Kitchen " << id_ << " mq_open failed" << std::endl;
         return;
 	}
+	std::cout << "Kitchen " << id_ << " is listening" << std::endl;
 	while (1) {
-		returned = mq_receive(mq, buffer, 1025, NULL);
+		std::cout << "Cringe" << std::endl;
+		returned = mq_receive(mq, buffer, 1024, NULL);
+		std::cout << "Omegalul" << std::endl;
 		if (returned != -1) {
             std::cout << "[DEBUG] Kitchen n°" << id_ << " received: " << buffer << std::endl;
             this->R_message_ = buffer;
             this->handle_message();
 		} else { //If an error occured or if the message is empty break the loop
-			break;
+			std::cout << "Kitchen " << id_ << " mq_receive failed" << std::endl;
 		}
 	}
 	mq_close(mq);
@@ -85,7 +90,6 @@ void FakeKitchen::send_message()
 		std::cout << "Kitchen " << id_ << " mq_open failed" << std::endl;
         return;
 	}
-
 	while (1) {
 		mq_send(mq, this->K_message_.c_str(), 1024, 0);
 	}
@@ -96,4 +100,18 @@ void FakeKitchen::send_message()
 void FakeKitchen::run()
 {
     std::cout << "Kitchen " << id_ << " is running" << std::endl;
+	std::thread receive_thread(&FakeKitchen::receive_message, this);
+	while (this->has_to_close == false) {
+		if (this->K_message_ != "") {
+			this->send_message();
+		} if (this->R_message_ == "exit") {
+			this->has_to_close = true;
+		} if (this->R_message_ == "") {
+			continue;
+		} else {
+			std::cout << "Kitchen " << id_ << " received: " << this->R_message_ << std::endl;
+			K_message_ = "Hello we received your message";
+			this->send_message();
+		}
+	}
 }
