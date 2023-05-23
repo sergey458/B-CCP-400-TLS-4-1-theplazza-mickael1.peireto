@@ -31,6 +31,7 @@ class Pizza {
         PizzaType pizzaType;
         PizzaSize pizzaSize;
         int seconds_to_prepare1;
+        int nb_Ingredients;
 
         int dough;
         int tomato;
@@ -40,12 +41,16 @@ class Pizza {
         int steak;
         int eggplant;
         int goat_cheese;
+        int chief_love;
     public:
         Pizza(PizzaType _pizzatype, PizzaSize _pizzaSize);
         ~Pizza();
         int get_PizzaType(void);
         int get_PizzaSize(void);
         int get_seconds_to_prepare1(void);
+
+        int get_nb_Ingredients(void);
+        void set_nb_Ingredients(int _nb_Ingerdients);
 
         void set_dough(int _dough = 1);
         void set_tomato(int _tomato = 1);
