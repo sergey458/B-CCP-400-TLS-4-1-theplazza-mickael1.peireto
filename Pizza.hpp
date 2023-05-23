@@ -31,6 +31,7 @@ class Pizza {
         PizzaType pizzaType;
         PizzaSize pizzaSize;
         int seconds_to_prepare1;
+        bool isPizzaReady;
 
         int dough;
         int tomato;
@@ -42,12 +43,14 @@ class Pizza {
         int goat_cheese;
         int chief_love;
     public:
-        Pizza(PizzaType _pizzatype, PizzaSize _pizzaSize);
+        Pizza(PizzaType _pizzatype, PizzaSize _pizzaSize, int multiplier);
         ~Pizza();
         int get_PizzaType(void);
         int get_PizzaSize(void);
         int get_seconds_to_prepare1(void);
         bool areAllIngredientsInPizza(void);
+        void start_cooking(void);
+        bool isPizzaReadyNow(void);
 
         bool is_doughInThisPizza(void);
         bool is_tomatoInThisPizza(void);

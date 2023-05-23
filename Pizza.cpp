@@ -4,13 +4,15 @@
 ** File description:
 ** class Pizza
 */
+#include <unistd.h>
 #include "Pizza.hpp"
 
-Pizza::Pizza(PizzaType _pizzaType, PizzaSize _pizzaSize)
+Pizza::Pizza(PizzaType _pizzaType, PizzaSize _pizzaSize, int multiplier)
 {
     this->pizzaType = _pizzaType;
     this->pizzaSize = _pizzaSize;
     this->seconds_to_prepare1 = 0;
+    this->isPizzaReady = false;
 
     this->dough = 0;
     this->tomato = 0;
@@ -29,20 +31,20 @@ Pizza::Pizza(PizzaType _pizzaType, PizzaSize _pizzaSize)
         this->gruyere = 1;
         this->ham = 1;
         this->mushrooms = 1;
-        this->seconds_to_prepare1 = 2;
+        this->seconds_to_prepare1 = 2 * multiplier;
     }
     if (this->pizzaType == 2) {
         this->dough = 1;
         this->tomato = 1;
         this->gruyere = 1;
-        this->seconds_to_prepare1 = 1;
+        this->seconds_to_prepare1 = 1 * multiplier;
     }
     if (this->pizzaType == 4) {
         this->dough = 1;
         this->tomato = 1;
         this->gruyere = 1;
         this->steak = 1;
-        this->seconds_to_prepare1 = 2;
+        this->seconds_to_prepare1 = 2 * multiplier;
     }
     if (this->pizzaType == 8) {
         this->dough = 1;
@@ -50,7 +52,7 @@ Pizza::Pizza(PizzaType _pizzaType, PizzaSize _pizzaSize)
         this->eggplant = 1;
         this->goat_cheese = 1;
         this->chief_love = 1;
-        this->seconds_to_prepare1 = 4;
+        this->seconds_to_prepare1 = 4 * multiplier;
     }
 }
 
@@ -90,6 +92,17 @@ bool Pizza::areAllIngredientsInPizza(void)
         return true;
     else
         return false;
+}
+
+void Pizza::start_cooking(void)
+{
+    sleep(seconds_to_prepare1);
+    this->isPizzaReady = true;
+}
+
+bool Pizza::isPizzaReadyNow(void)
+{
+    return this->isPizzaReady;
 }
 
 
