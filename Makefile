@@ -8,6 +8,7 @@
 SRC = 	plazza.cpp	\
 		commander.cpp	\
 		receiver.cpp	\
+		Pizza.cpp 		\
 
 OBJ = $(SRC:.cpp=.o)
 EXEC = plazza
