@@ -22,7 +22,7 @@ FakeKitchen::FakeKitchen(int id)
     id_ = id;
     if (this->id_ > 9999) {
         std::cout << "Kitchen id is too big" << std::endl;
-        exit(84); //We should throw an exception
+        exit(84);
     }
     sprintf(R_TO_K, "/RTOK%d", this->id_);
     sprintf(K_TO_R, "/KTOR%d", this->id_);
