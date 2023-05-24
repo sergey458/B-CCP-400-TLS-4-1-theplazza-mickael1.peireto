@@ -5,12 +5,12 @@
 ## Makefile
 ##
 
-SRC = 	plazza.cpp	\
-		commander.cpp	\
-		receiver.cpp	\
-		fakekitchen.cpp	\
-		communicator.cpp	\
-		Pizza.cpp 		\
+SRC = 	src/plazza.cpp	\
+		src/commander.cpp	\
+		src/receiver.cpp	\
+		src/fakekitchen.cpp	\
+		src/communicator.cpp	\
+		src/pizza.cpp 		\
 
 FLAGS = -lrt -pthread
 		

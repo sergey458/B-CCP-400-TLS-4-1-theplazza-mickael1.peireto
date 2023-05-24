@@ -4,8 +4,9 @@
 ** File description:
 ** class Pizza
 */
+#include <thread>
 #include <unistd.h>
-#include "Pizza.hpp"
+#include "pizza.hpp"
 
 Pizza::Pizza(PizzaType _pizzaType, PizzaSize _pizzaSize, int multiplier)
 {
@@ -88,9 +89,11 @@ bool Pizza::areAllIngredientsInPizza(void)
         this->eggplant == 0 && 
         this->goat_cheese == 0 && 
         this->chief_love == 0
-    )
+        //Launch a thread to cook the pizza
+    ) {
+        std::thread cook(&Pizza::start_cooking, this);
         return true;
-    else
+    } else
         return false;
 }
 

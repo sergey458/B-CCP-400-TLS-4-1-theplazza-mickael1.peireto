@@ -5,6 +5,7 @@
 ** class Pizza
 */
 #include <string>
+#include <thread>
 
 #ifndef PIZZA_HPP
 #define PIZZA_HPP
