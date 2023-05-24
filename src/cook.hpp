@@ -14,7 +14,7 @@
 
 class Cook {
     public:
-        Cook(kitchen_stock &stock, std::vector<std::pair<Pizza, Pizza_Status>> &Pizza, MyMutex &Pizza_mutex);
+        Cook(kitchen_stock &stock, std::vector<std::pair<Pizza, Pizza_Status>> &Pizza, MyMutex &Pizza_mutex, int &working_cooks);
         void get_pizza(void);
         void run(void);
         void cook_pizza_1(void);
@@ -25,7 +25,9 @@ class Cook {
         Pizza *pizza_2;
         bool pizza_2_c;
         int pizza_2_index;
-        ~Cook();
+
+        int *working_cooks;
+        ~Cook() = default;
 
     protected:
     private:

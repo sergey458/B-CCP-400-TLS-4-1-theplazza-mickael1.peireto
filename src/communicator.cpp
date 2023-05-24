@@ -20,7 +20,7 @@
 #include <iostream>
 #include "communicator.hpp"
 
-communicator::communicator(int id)
+communicator::communicator(int id, int cooks)
 {
     this->id_ = id;
     if (this->id_ > 9999) {
@@ -39,6 +39,17 @@ communicator::communicator(int id)
     this->mq_R_TO_K = mq_open(this->R_TO_K, O_CREAT | O_WRONLY, 0644, &attr);
     this->mq_K_TO_R = mq_open(this->K_TO_R, O_RDONLY);
     this->is_open = true;
+    this->free_cooks_ = cooks;
+}
+
+bool communicator::get_is_open()
+{
+    return this->is_open;
+}
+
+int communicator::get_free_cooks()
+{
+    return this->free_cooks_;
 }
 
 std::string communicator::receive()
@@ -68,5 +79,10 @@ void communicator::send(std::string message)
 {
     std::cout << "[DEBUG] Kitchen n°" << id_ << " sent: " << message << std::endl;
     std::cout << "communicator send:" <<R_TO_K << std::endl;
+    if (message == "exit") {
+        this->is_open = false;
+    } else if (message != "status") {
+        this->free_cooks_--;
+    }
     mq_send(mq_R_TO_K, message.c_str(), 1024, 0);
 }

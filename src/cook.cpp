@@ -11,10 +11,11 @@
 #include <mutex>
 #include "cook.hpp"
 
-Cook::Cook(kitchen_stock &stock, std::vector<std::pair<Pizza, Pizza_Status>> &pizza_v, MyMutex &pizza_m) {
+Cook::Cook(kitchen_stock &stock, std::vector<std::pair<Pizza, Pizza_Status>> &pizza_v, MyMutex &pizza_m, int &working_cooks) {
     this->stock_s = &stock;
     this->Pizza_v = &pizza_v;
     this->Pizza_m = &pizza_m;
+    this->working_cooks = &working_cooks;
     pizza_1 = NULL;
     pizza_2 = NULL;
     pizza_1_c = false;
@@ -115,4 +116,7 @@ void Cook::run()
             this->Pizza_m->unlock();
         }
     }
+    this->Pizza_m->lock();
+    this->working_cooks--;
+    this->Pizza_m->unlock();
 }

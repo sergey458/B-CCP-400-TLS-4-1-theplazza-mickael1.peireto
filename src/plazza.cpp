@@ -42,20 +42,20 @@ int main(int ac, char **av)
     int time = atoi(av[0]);
     int stock = atoi(av[2]);
 
-    commander *cmd = new commander();
-    receiver *rcv = new receiver(cmd, cooks, stock);
+    commander *cmd = new commander(cooks, time, stock);
+    // receiver *rcv = new receiver(cmd, cooks, stock);
 
     sem_t command_dispatcher;
     sem_init(&command_dispatcher, 0, 0);
 
     std::thread cmd_thread = cmd->commandThread(command_dispatcher);
-    std::thread rcv_thread = rcv->receiveThread(command_dispatcher);
+    // std::thread rcv_thread = rcv->receiveThread(command_dispatcher);
 
-    rcv_thread.join();
+    // rcv_thread.join();
     cmd_thread.join();
     sem_destroy(&command_dispatcher);
 
     delete(cmd);
-    delete(rcv);
+    // delete(rcv);
     return (0);
 }

@@ -6,7 +6,10 @@
 */
 
 #include "kitchen.hpp"
+#include "encapsulation.hpp"
+#include "cook.hpp"
 #include <semaphore.h>
+#include <thread>
 
 kitchen::kitchen(int id, int cook_time, int nb_cook, int refill_time): stock(id)
 {
@@ -14,6 +17,7 @@ kitchen::kitchen(int id, int cook_time, int nb_cook, int refill_time): stock(id)
     this->cook_time = cook_time;
     this->nb_cook = nb_cook;
     this->refill_time = refill_time;
+    this->working_cooks = 0;
 
     debug = "debug";
 
@@ -56,39 +60,34 @@ void kitchen::receive_message()
 	mq_unlink(this->R_TO_K);
 }
 
-//Example of message handling
-//TODO: Modify this after merging branch
+void kitchen::create_cook()
+{
+    Cook cook(this->stock, this->pizza_v, this->mutex_kitchen, this->working_cooks);
+    std::thread thread(&Cook::run, &cook);
+    this->mutex_kitchen.lock();
+    this->working_cooks++;
+    this->mutex_kitchen.unlock();
+}
+
+void kitchen::send_status()
+{
+    std::string strNbIngredients = stock.get_stock();
+    this->K_message_ = strNbIngredients;
+    std::cout << "K_message_ = " << this->K_message_ << std::endl;
+}
+
 void kitchen::handle_message()
 {
     std::cout << "Quoi" << std::endl;
-    std::cout << this->debug << std::endl;
-    std::string nbCooks = std::to_string(this->nb_cook);
+    // std::cout << this->debug << std::endl;
+    // std::string nbCooks = std::to_string(this->nb_cook);
     std::cout << "koubeh" << std::endl;
-    int nbIngredients = 0;
-    std::string strNbIngredients = "";
 
-    if (stock.get_dough() == true)
-        nbIngredients += 1;
-    if (stock.get_tomato() == true)
-        nbIngredients += 1;
-    if (stock.get_gruyere() == true)
-        nbIngredients += 1;
-    if (stock.get_ham() == true)
-        nbIngredients += 1;
-    if (stock.get_mushrooms() == true)
-        nbIngredients += 1;
-    if (stock.get_steak() == true)
-        nbIngredients += 1;
-    if (stock.get_eggplant() == true)
-        nbIngredients += 1;
-    if (stock.get_goat_cheese() == true)
-        nbIngredients += 1;
-    if (stock.get_chief_love() == true)
-        nbIngredients += 1;
-    strNbIngredients = std::to_string(nbIngredients);
-
-    if (this->R_message_ == "status")
-        this->K_message_ += "Kitchen n°" + std::to_string(this->id) + ": [Number of Chiefs: " + nbCooks + ", " + "Stock: " + strNbIngredients + "/" + std::to_string(stock.get_maxStock()) + "]";
+   
+    std::cout << "R_message_ = " << this->R_message_ << std::endl;
+    if (this->R_message_ == "status") {
+        this->send_status();
+    }
 }
 
 void kitchen::send_message()
@@ -151,6 +150,12 @@ kitchen_stock::kitchen_stock(int max_stock)
     this->max_stock = max_stock;
 
     this->refill();
+}
+
+std::string kitchen_stock::get_stock()
+{
+    std::string strNbIngredients = "Dough: " + std::to_string(this->stock_dough) + ", Tomato: " + std::to_string(this->stock_tomato) + ", Gruyere: " + std::to_string(this->stock_gruyere) + ", Ham: " + std::to_string(this->stock_ham) + ", Mushrooms: " + std::to_string(this->stock_mushrooms) + ", Steak: " + std::to_string(this->stock_steak) + ", Eggplant: " + std::to_string(this->stock_eggplant) + ", Goat cheese: " + std::to_string(this->stock_goat_cheese) + ", Chief love: " + std::to_string(this->stock_chief_love);
+    return strNbIngredients;
 }
 
 void kitchen_stock::refill()

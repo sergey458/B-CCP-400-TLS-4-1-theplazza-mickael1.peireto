@@ -28,6 +28,7 @@ class kitchen_stock {
     public:
         kitchen_stock(int max_stock);
         ~kitchen_stock() = default;
+        std::string get_stock();
         void refill();
         bool get_dough();
         bool get_tomato();
@@ -74,6 +75,8 @@ class kitchen {
         void receive_message();
         void handle_message();
         void send_message();
+        void send_status();
+        void create_cook();
         void run();
         ~kitchen() = default;
     protected:
@@ -84,10 +87,11 @@ class kitchen {
         int nb_cook;
         int refill_time;
 
+        int working_cooks = 0;
         std::string debug;
 
         //Cooks
-        std::vector<cook_t *> cooks_threads;
+        // std::vector<cook_t *> cooks_threads;
 
         kitchen_stock stock;
 

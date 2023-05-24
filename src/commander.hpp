@@ -27,8 +27,7 @@ struct MyCommand {
 
 class commander {
     public:
-        kitchen *kitchen_n;
-        commander();
+        commander(int, int , int);
         std::thread commandThread(sem_t &command_dispatcher);
         bool isValid(std::string command);
             //Create a new kitchen
@@ -41,6 +40,12 @@ class commander {
         void message_to_one(std::string message, int id);
             //Fetch the message from each kitchen and display it (for debug)
         void receive_from_all();
+        int open_kitchen();
+        int get_free_cook();
+        std::vector<std::string> split_command(std::string command);
+        void handle_command(std::vector<std::string> commands);
+        void send_to_free_cook(std::string command);
+
         ~commander();
     protected:
     private:
@@ -48,6 +53,10 @@ class commander {
         std::thread commander_thread;
         std::vector<MyCommand> commands;
         std::vector<std::unique_ptr<communicator>> communicators;
+
+        int cook_time;
+        int nb_cook;
+        int refill_time;
 };
 
 

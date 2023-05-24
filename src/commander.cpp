@@ -21,8 +21,11 @@ commander::~commander()
 {
 }
 
-commander::commander()
+commander::commander(int cook_time, int nb_cook, int refill_time)
 {
+    this->cook_time = cook_time;
+    this->nb_cook = nb_cook;
+    this->refill_time = refill_time;
 }
 
 std::vector<std::string> split(std::string s, std::string delimiter) {
@@ -93,6 +96,19 @@ bool commander::isValid(std::string command) {
     return true;
 }
 
+int commander::open_kitchen()
+{
+
+    int open_kitchen = 0;
+
+    for (int i = 0; i < this->communicators.size(); i++) {
+        if (this->communicators[i]->get_is_open()) {
+            open_kitchen++;
+        }
+    }
+    return open_kitchen;
+}
+
 std::thread commander::commandThread(sem_t &command_dispatcher)
 {
     std::thread commander_thread([&]() {
@@ -100,16 +116,16 @@ std::thread commander::commandThread(sem_t &command_dispatcher)
             std::string command = "";
             getline(std::cin, command);
             if (command == "status") {
-                //il faut créer une kitchen_n sinon ça seg
-                kitchen_n->handle_message();
+                this->message_to_all("status");                
                 continue;
             }
             if(this->isValid(command) == false) {
                 std::cout << "Commande invalide" << std::endl;
                 continue;
             } else {
-                sem_post(&command_dispatcher);
-                std::cout << "Commande valide envoie en cuisine" << std::endl;
+                // sem_post(&command_dispatcher);
+                this->handle_command(this->split_command(command));
+                
             }
         }
     });
@@ -117,9 +133,70 @@ std::thread commander::commandThread(sem_t &command_dispatcher)
     return commander_thread;
 }
 
-std::unique_ptr<communicator> init_communicator(int id)
+//@brief return the number of kitchen with a free cook
+int commander::get_free_cook()
 {
-    std::unique_ptr<communicator> comm = std::make_unique<communicator>(id);
+    int free_cook = 0;
+
+    for (int i = 0; i < this->communicators.size(); i++) {
+        if (this->communicators[i]->get_is_open()) {
+            if (this->communicators[i]->get_free_cooks() != 0) {
+                free_cook++;
+            }
+        }
+    }
+    return free_cook;
+}
+
+void commander::send_to_free_cook(std::string command)
+{
+    for (int i = 0; i < this->communicators.size(); i++) {
+        if (this->communicators[i]->get_is_open()) {
+            if (this->communicators[i]->get_free_cooks() != 0) {
+                this->message_to_one(command, i);
+                return;
+            }
+        }
+    }
+}
+
+void commander::handle_command(std::vector<std::string> commands)
+{
+    for (int i = 0; i < commands.size(); i++) {
+        if (this->open_kitchen() == 0)
+            this->create_kitchen(this->cook_time, this->nb_cook, this->refill_time);
+        else if (this->get_free_cook() == 0) {
+            this->create_kitchen(this->cook_time, this->nb_cook, this->refill_time);
+            this->message_to_one(commands[i], this->current_kitchen_id);
+        } else {
+            this->send_to_free_cook(commands[i]);
+            ;
+        }
+    }
+}
+
+std::vector<std::string> commander::split_command(std::string command)
+{
+    std::vector<std::string> pizza = split(command, ";");
+    std::vector<std::string> res;
+    for (int i = 0; i < pizza.size(); i++) {
+        std::vector<std::string> tmp = split(pizza[i], " ");
+        if (tmp.size() == 3) {
+            std::cout << tmp[2] << std::endl;
+            int nbr = stoi(tmp[2].substr(1));
+            std::cout << nbr << std::endl;
+            for (int j = 0; j < nbr; j++) {
+                res.push_back(tmp[0] + " " + tmp[1]);
+            }
+        }
+    }
+    return res;
+
+}
+
+std::unique_ptr<communicator> init_communicator(int id, int nb_cook)
+{
+    std::unique_ptr<communicator> comm = std::make_unique<communicator>(id, nb_cook);
     return comm;
 }
 
@@ -150,15 +227,19 @@ void commander::create_kitchen(int cook_time, int nb_cook, int refill_time)
 {
     
     this->current_kitchen_id += 1;
-    MyProcesses process;
-    pid_t pid = process.fork();
+    // L'encapsulation ici ne fonctionne pas et segfault
+    // MyProcesses process;
+    // pid_t pid = process.fork();
+    pid_t pid = fork();
+    std::cout << "pid: " << pid << std::endl;
     if (pid == 0) {
-        kitchen_n = new kitchen(this->current_kitchen_id, cook_time, nb_cook, refill_time);
-        kitchen_n->run();
+        std::cout << "Kitchen n°" << this->current_kitchen_id << " created" << std::endl;
+        kitchen kitchen_n(this->current_kitchen_id, cook_time, nb_cook, refill_time);
+        kitchen_n.run();    
         std::cout << "Kitchen n°" << this->current_kitchen_id << " destroyed" << std::endl;
         exit(0);
     } else {
-        this->communicators.push_back(init_communicator(this->current_kitchen_id));
+        this->communicators.push_back(init_communicator(this->current_kitchen_id, this->nb_cook));
     }
-    delete kitchen_n;
+    
 }

@@ -23,11 +23,13 @@
 
 class communicator {
     public:
-        communicator(int id);
+        communicator(int id, int cooks);
         ~communicator() = default;
         void send(std::string message);
         std::string receive();
         int get_id();
+        bool get_is_open();
+        int get_free_cooks();
     protected:
     private:
         mqd_t mq_R_TO_K;
@@ -38,9 +40,11 @@ class communicator {
         //Kitchen id
         int id_;
 
-        //Message received from the receiver
+        int free_cooks_;
+
+        //Message received from the linked kitchen
         std::string R_message_;
-        //Message to send to the receiver
+        //Message to send to the linked kitchen
         std::string K_message_;
 
         //R_TO_K = receiver to kitchen
