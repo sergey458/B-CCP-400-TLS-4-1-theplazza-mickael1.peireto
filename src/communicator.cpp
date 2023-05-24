@@ -59,7 +59,7 @@ std::string communicator::receive()
 
     returned = mq_receive(mq_K_TO_R, buffer, 1024, NULL);
     if (returned != -1) {
-        std::cout << "[DEBUG] Kitchen n°" << id_ << " received: " << buffer << std::endl;
+        std::cout << "{Communicator}[DEBUG] Kitchen n°" << id_ << " received: " << buffer << std::endl;
         this->R_message_ = buffer;
         if (this->R_message_ == "exit") {
             this->is_open = false;
@@ -77,8 +77,7 @@ int communicator::get_id()
 
 void communicator::send(std::string message)
 {
-    std::cout << "[DEBUG] Kitchen n°" << id_ << " sent: " << message << std::endl;
-    std::cout << "communicator send:" <<R_TO_K << std::endl;
+    std::cout << "{Communicator}[DEBUG] Kitchen n°" << id_ << " sent: " << message << std::endl;
     if (message == "exit") {
         this->is_open = false;
     } else if (message != "status") {

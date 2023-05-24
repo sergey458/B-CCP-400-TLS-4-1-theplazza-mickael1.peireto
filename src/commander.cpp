@@ -182,9 +182,7 @@ std::vector<std::string> commander::split_command(std::string command)
     for (int i = 0; i < pizza.size(); i++) {
         std::vector<std::string> tmp = split(pizza[i], " ");
         if (tmp.size() == 3) {
-            std::cout << tmp[2] << std::endl;
             int nbr = stoi(tmp[2].substr(1));
-            std::cout << nbr << std::endl;
             for (int j = 0; j < nbr; j++) {
                 res.push_back(tmp[0] + " " + tmp[1]);
             }
@@ -231,7 +229,6 @@ void commander::create_kitchen(int cook_time, int nb_cook, int refill_time)
     // MyProcesses process;
     // pid_t pid = process.fork();
     pid_t pid = fork();
-    std::cout << "pid: " << pid << std::endl;
     if (pid == 0) {
         std::cout << "Kitchen n°" << this->current_kitchen_id << " created" << std::endl;
         kitchen kitchen_n(this->current_kitchen_id, cook_time, nb_cook, refill_time);
