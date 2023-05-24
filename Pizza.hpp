@@ -31,6 +31,7 @@ class Pizza {
         PizzaType pizzaType;
         PizzaSize pizzaSize;
         int seconds_to_prepare1;
+        bool isPizzaReady;
 
         int dough;
         int tomato;
@@ -40,30 +41,37 @@ class Pizza {
         int steak;
         int eggplant;
         int goat_cheese;
+        int chief_love;
     public:
-        Pizza(PizzaType _pizzatype, PizzaSize _pizzaSize);
+        Pizza(PizzaType _pizzatype, PizzaSize _pizzaSize, int multiplier);
         ~Pizza();
         int get_PizzaType(void);
         int get_PizzaSize(void);
         int get_seconds_to_prepare1(void);
+        bool areAllIngredientsInPizza(void);
+        void start_cooking(void);
+        bool isPizzaReadyNow(void);
 
-        void set_dough(int _dough = 1);
-        void set_tomato(int _tomato = 1);
-        void set_gruyere(int _gruyere = 1);
-        void set_ham(int _ham = 1);
-        void set_mushrooms(int _mushrooms = 1);
-        void set_steak(int _steak = 1);
-        void set_eggplant(int _eggplant = 1);
-        void set_goat_cheese(int _goat_cheese = 1);
+        bool is_doughInThisPizza(void);
+        bool is_tomatoInThisPizza(void);
+        bool is_gruyereInThisPizza(void);
+        bool is_hamInThisPizza(void);
+        bool is_mushroomsInThisPizza(void);
+        bool is_steakInThisPizza(void);
+        bool is_eggplantInThisPizza(void);
+        bool is_goat_cheeseInThisPizza(void);
+        bool is_chief_loveInThisPizza(void);
 
-        int get_dough(void);
-        int get_tomato(void);
-        int get_gruyere(void);
-        int get_ham(void);
-        int get_mushrooms(void);
-        int get_steak(void);
-        int get_eggplant(void);
-        int get_goat_cheese(void);
+
+        void add_doughToPizza(void);
+        void add_tomatoToPizza(void);
+        void add_gruyereToPizza(void);
+        void add_hamToPizza(void);
+        void add_mushroomsToPizza(void);
+        void add_steakToPizza(void);
+        void add_eggplantToPizza(void);
+        void add_goat_cheeseToPizza(void);
+        void add_chief_loveToPizza(void);
 };
 
 #endif

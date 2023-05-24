@@ -10,8 +10,10 @@ SRC = 	plazza.cpp	\
 		receiver.cpp	\
 		fakekitchen.cpp	\
 		communicator.cpp	\
+		Pizza.cpp 		\
 
 FLAGS = -lrt -pthread
+		
 
 OBJ = $(SRC:.cpp=.o)
 

@@ -13,6 +13,11 @@
 #include <vector>
 #include <thread>
 
+typedef struct cook_s {
+    int pizza;
+    std::thread thread;
+} cook_t;
+
 class kitchen {
     public:
         kitchen(int id, int cooks, int stock);
@@ -22,7 +27,7 @@ class kitchen {
         int id;
         int cooks;
         int stock;
-        std::vector<std::thread> cooks_threads;
+        std::vector<cook_t *> cooks_threads;
 };
 
 #endif /* !KITCHEN_HPP_ */

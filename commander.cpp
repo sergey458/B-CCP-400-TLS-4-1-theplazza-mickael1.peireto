@@ -13,6 +13,8 @@
 #include "communicator.hpp"
 #include "fakekitchen.hpp"
 #include  <semaphore.h>
+#include <cctype>
+#include <algorithm>
 
 commander::~commander()
 {
@@ -37,13 +39,12 @@ std::vector<std::string> split(std::string s, std::string delimiter) {
     return res;
 }
 
-bool containsOnlyLetters(const std::string str) {
-    for (const auto& c : str) {
-        if (!isalpha(c)) {
-            return false;
-        }
-    }
-    return true;
+
+std::string toLowerCase(const std::string& str) {
+    std::string result = str;
+    std::transform(result.begin(), result.end(), result.begin(),
+                   [](unsigned char c) { return std::tolower(c); });
+    return result;
 }
 
 bool commander::isValid(std::string command) {
@@ -52,7 +53,7 @@ bool commander::isValid(std::string command) {
         return false;
     MyCommand c;
     for (int i = 0; i < v.size(); i += 3) {
-        if (containsOnlyLetters(v[i]) == false)
+        if (toLowerCase(v[i]) != "margerita" && toLowerCase(v[i]) != "regina" && toLowerCase(v[i]) != "americana" && toLowerCase(v[i]) != "fantasia")
             return false;
         c.type = v[i];
         if (v[i + 1] != "S" && v[i + 1] != "M" & v[i + 1] != "L" && v[i + 1] != "XL" && v[i + 1] != "XXL")
