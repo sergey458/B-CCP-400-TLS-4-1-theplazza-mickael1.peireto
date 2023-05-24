@@ -9,22 +9,27 @@
 #define COOK_HPP_
 #include "kitchen.hpp"
 #include "pizza.hpp"
+#include <mutex>
 
 class Cook {
     public:
-        Cook(kitchen_stock *stock);
-        ~Cook();
-        // @brief: Check if the cook can cook the pizza 
-        // @brief (if he has already two pizza to cook or not)
-        // @param: Pizza *pizza
-        // @return: true if he can cook the pizza, false otherwise
-        bool can_cook(Pizza *pizza);
-        kitchen_stock *stock;
+        Cook(kitchen_stock &stock, std::vector<std::pair<Pizza, Pizza_Status>> &Pizza, std::mutex &Pizza_mutex);
+        void get_pizza(void);
+        void run(void);
+        void cook_pizza_1(void);
+        void cook_pizza_2(void);
         Pizza *pizza_1;
+        bool pizza_1_c;
         Pizza *pizza_2;
+        bool pizza_2_c;
+        ~Cook();
 
     protected:
     private:
+        kitchen_stock *stock_s;
+        std::vector<std::pair<Pizza, Pizza_Status>> *Pizza_v;
+        std::mutex *Pizza_m;
+
 };
 
 #endif /* !COOK_HPP_ */

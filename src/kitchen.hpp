@@ -21,10 +21,13 @@
 #include <mqueue.h>
 #include <mutex>
 
+#include "pizza.hpp"
 
 
 class kitchen_stock {
     public:
+        kitchen_stock(int max_stock);
+        ~kitchen_stock() = default;
         void refill();
         bool get_dough();
         bool get_tomato();
@@ -45,7 +48,7 @@ class kitchen_stock {
         int stock_eggplant;
         int stock_goat_cheese;
         int stock_chief_love;
-        std::mutex stock_mutex;
+        std::mutex mutex_stock;
 
         int max_stock;
 };
@@ -53,28 +56,39 @@ class kitchen_stock {
 typedef struct cook_s {
     int pizza;
     std::thread thread;
-    kitchen_stock *stock;
 } cook_t;
+
+//Do an enum with Type_A, Type_B, Type_C and Type_D
+enum Pizza_Status
+{
+    NOT_COOKED,
+    COOKING,
+    COOKED,
+    SERVED
+};
 
 class kitchen {
     public:
-        kitchen(int id, int cooks, int stock);
+        kitchen(int id, int cook_time, int nb_cook, int refill_time);
         void receive_message();
         void handle_message();
         void send_message();
         void run();
-        ~kitchen();
+        ~kitchen() = default;
     protected:
     private:
         //Kitchen
         int id;
-        int cooks;
-        int max_stock;
+        int cook_time;
+        int nb_cook;
+        int refill_time;
 
         //Cooks
         std::vector<cook_t *> cooks_threads;
 
         kitchen_stock stock;
+        std::vector<Pizza> pizza_list;
+        std::vector<Pizza_Status> pizza_status;
 
         //Communication
             //Bool has to close

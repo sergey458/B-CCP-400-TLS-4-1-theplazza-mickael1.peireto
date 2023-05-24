@@ -8,8 +8,13 @@
 #include "kitchen.hpp"
 #include <semaphore.h>
 
-kitchen::kitchen(int id, int cooks, int stock): id(id), cooks(cooks), max_stock(stock)
+kitchen::kitchen(int id, int cook_time, int nb_cook, int refill_time): stock(id)
 {
+    this->id = id;
+    this->cook_time = cook_time;
+    this->nb_cook = nb_cook;
+    this->refill_time = refill_time;
+
     //Communication
     this->id = id;
     if (this->id > 9999) {
@@ -18,17 +23,6 @@ kitchen::kitchen(int id, int cooks, int stock): id(id), cooks(cooks), max_stock(
     }
     sprintf(R_TO_K, "/RTOK%d", this->id);
     sprintf(K_TO_R, "/KTOR%d", this->id);
-
-    //Stock
-    stock_dough = max_stock;
-    stock_tomato = max_stock;
-    stock_gruyere = max_stock;
-    stock_ham = max_stock;
-    stock_mushrooms = max_stock;
-    stock_steak = max_stock;
-    stock_eggplant = max_stock;
-    stock_goat_cheese = max_stock;
-    stock_chief_love = max_stock;
 }
 
 void kitchen::receive_message()
@@ -126,4 +120,134 @@ void kitchen::run()
 			this->send_message();
 		}
 	}
+}
+
+kitchen_stock::kitchen_stock(int max_stock)
+{
+    this->max_stock = max_stock;
+
+    this->refill();
+}
+
+void kitchen_stock::refill()
+{
+    this->mutex_stock.lock();
+    this->stock_dough = this->max_stock;
+    this->stock_tomato = this->max_stock;
+    this->stock_gruyere = this->max_stock;
+    this->stock_ham = this->max_stock;
+    this->stock_mushrooms = this->max_stock;
+    this->stock_steak = this->max_stock;
+    this->stock_eggplant = this->max_stock;
+    this->stock_goat_cheese = this->max_stock;
+    this->stock_chief_love = this->max_stock;
+    this->mutex_stock.unlock();
+}
+
+bool kitchen_stock::get_dough()
+{
+    this->mutex_stock.lock();
+    if (this->stock_dough > 0) {
+        this->stock_dough--;
+        this->mutex_stock.unlock();
+        return true;
+    }
+    this->mutex_stock.unlock();
+    return false;
+}
+
+bool kitchen_stock::get_tomato()
+{
+    this->mutex_stock.lock();
+    if (this->stock_tomato > 0) {
+        this->stock_tomato--;
+        this->mutex_stock.unlock();
+        return true;
+    }
+    this->mutex_stock.unlock();
+    return false;
+}
+
+bool kitchen_stock::get_gruyere()
+{
+    this->mutex_stock.lock();
+    if (this->stock_gruyere > 0) {
+        this->stock_gruyere--;
+        this->mutex_stock.unlock();
+        return true;
+    }
+    this->mutex_stock.unlock();
+    return false;
+}
+
+bool kitchen_stock::get_ham()
+{
+    this->mutex_stock.lock();
+    if (this->stock_ham > 0) {
+        this->stock_ham--;
+        this->mutex_stock.unlock();
+        return true;
+    }
+    this->mutex_stock.unlock();
+    return false;
+}
+
+bool kitchen_stock::get_mushrooms()
+{
+    this->mutex_stock.lock();
+    if (this->stock_mushrooms > 0) {
+        this->stock_mushrooms--;
+        this->mutex_stock.unlock();
+        return true;
+    }
+    this->mutex_stock.unlock();
+    return false;
+}
+
+bool kitchen_stock::get_steak()
+{
+    this->mutex_stock.lock();
+    if (this->stock_steak > 0) {
+        this->stock_steak--;
+        this->mutex_stock.unlock();
+        return true;
+    }
+    this->mutex_stock.unlock();
+    return false;
+}
+
+bool kitchen_stock::get_eggplant()
+{
+    this->mutex_stock.lock();
+    if (this->stock_eggplant > 0) {
+        this->stock_eggplant--;
+        this->mutex_stock.unlock();
+        return true;
+    }
+    this->mutex_stock.unlock();
+    return false;
+}
+
+bool kitchen_stock::get_goat_cheese()
+{
+    this->mutex_stock.lock();
+    if (this->stock_goat_cheese > 0) {
+        this->stock_goat_cheese--;
+        this->mutex_stock.unlock();
+        return true;
+    }
+    this->mutex_stock.unlock();
+    return false;
+}
+
+bool kitchen_stock::get_chief_love()
+{
+    this->mutex_stock.lock();
+    if (this->stock_chief_love > 0) {
+        this->stock_chief_love--;
+        this->mutex_stock.unlock();
+        return true;
+    }
+    this->mutex_stock.unlock();
+    return false;
 }

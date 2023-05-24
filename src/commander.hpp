@@ -30,7 +30,7 @@ class commander {
         std::thread commandThread(sem_t &command_dispatcher);
         bool isValid(std::string command);
             //Create a new kitchen
-        void create_kitchen();
+        void create_kitchen(int, int, int);
             //Get the status of each kitchen
         void get_status();
             //Send the message to each kitchen

@@ -11,7 +11,7 @@
 #include <vector>
 #include "commander.hpp"
 #include "communicator.hpp"
-#include "fakekitchen.hpp"
+#include "kitchen.hpp"
 #include  <semaphore.h>
 #include <cctype>
 #include <algorithm>
@@ -140,14 +140,14 @@ void commander::receive_from_all()
     }
 }
 
-void commander::create_kitchen()
+void commander::create_kitchen(int cook_time, int nb_cook, int refill_time)
 {
     this->current_kitchen_id += 1;
     pid_t pid = fork();
     if (pid == 0) {
         std::cout << "Kitchen n°" << this->current_kitchen_id << " created" << std::endl;
-        FakeKitchen FakeKitchen_n(this->current_kitchen_id);
-        FakeKitchen_n.run();
+        kitchen kitchen_n(this->current_kitchen_id, cook_time, nb_cook, refill_time);
+        kitchen_n.run();
         std::cout << "Kitchen n°" << this->current_kitchen_id << " destroyed" << std::endl;
         exit(0);
     } else {
