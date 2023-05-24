@@ -53,15 +53,15 @@ class Pizza {
         void start_cooking(void);
         bool isPizzaReadyNow(void);
 
-        bool is_doughInThisPizza(void);
-        bool is_tomatoInThisPizza(void);
-        bool is_gruyereInThisPizza(void);
-        bool is_hamInThisPizza(void);
-        bool is_mushroomsInThisPizza(void);
-        bool is_steakInThisPizza(void);
-        bool is_eggplantInThisPizza(void);
-        bool is_goat_cheeseInThisPizza(void);
-        bool is_chief_loveInThisPizza(void);
+        bool is_dough_needed(void);
+        bool is_tomato_needed(void);
+        bool is_gruyere_needed(void);
+        bool is_ham_needed(void);
+        bool is_mushrooms_needed(void);
+        bool is_steak_needed(void);
+        bool is_eggplant_needed(void);
+        bool is_goat_cheese_needed(void);
+        bool is_chief_love_needed(void);
 
 
         void add_doughToPizza(void);
