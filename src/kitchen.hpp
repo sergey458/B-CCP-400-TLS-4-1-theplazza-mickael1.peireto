@@ -12,22 +12,99 @@
 #include <string>
 #include <vector>
 #include <thread>
+#include <sys/types.h>
+#include <unistd.h>
+#include <errno.h>
+#include <stdio.h>
+#include <fcntl.h>
+#include <sys/stat.h>
+#include <mqueue.h>
+#include <mutex>
+
+#include "pizza.hpp"
+
+
+class kitchen_stock {
+    public:
+        kitchen_stock(int max_stock);
+        ~kitchen_stock() = default;
+        void refill();
+        bool get_dough();
+        bool get_tomato();
+        bool get_gruyere();
+        bool get_ham();
+        bool get_mushrooms();
+        bool get_steak();
+        bool get_eggplant();
+        bool get_goat_cheese();
+        bool get_chief_love();
+    private:
+        int stock_dough;
+        int stock_tomato;
+        int stock_gruyere;
+        int stock_ham;
+        int stock_mushrooms;
+        int stock_steak;
+        int stock_eggplant;
+        int stock_goat_cheese;
+        int stock_chief_love;
+        std::mutex mutex_stock;
+
+        int max_stock;
+};
 
 typedef struct cook_s {
     int pizza;
     std::thread thread;
 } cook_t;
 
+//Do an enum with Type_A, Type_B, Type_C and Type_D
+enum Pizza_Status
+{
+    NOT_COOKED,
+    COOKING,
+    COOKED,
+    SERVED
+};
+
 class kitchen {
     public:
-        kitchen(int id, int cooks, int stock);
-        ~kitchen();
+        kitchen(int id, int cook_time, int nb_cook, int refill_time);
+        void receive_message();
+        void handle_message();
+        void send_message();
+        void run();
+        ~kitchen() = default;
     protected:
     private:
+        //Kitchen
         int id;
-        int cooks;
-        int stock;
+        int cook_time;
+        int nb_cook;
+        int refill_time;
+
+        //Cooks
         std::vector<cook_t *> cooks_threads;
+
+        kitchen_stock stock;
+        std::vector<Pizza> pizza_list;
+        std::vector<Pizza_Status> pizza_status;
+
+        //Communication
+            //Bool has to close
+        bool has_to_close = false;
+            //Kitchen id
+        int id_;
+            //Message received from the receiver
+        std::string R_message_;
+            //Message to send to the receiver
+        std::string K_message_;
+            //R_TO_K = receiver to kitchen
+        char R_TO_K[9];
+            //K_TO_R = kitchen to receiver
+        char K_TO_R[9];
 };
+
+
 
 #endif /* !KITCHEN_HPP_ */

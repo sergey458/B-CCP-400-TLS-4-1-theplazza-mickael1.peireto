@@ -8,7 +8,7 @@
 SRC = 	src/plazza.cpp	\
 		src/commander.cpp	\
 		src/receiver.cpp	\
-		src/fakekitchen.cpp	\
+		src/kitchen.cpp	\
 		src/communicator.cpp	\
 		src/pizza.cpp 		\
 

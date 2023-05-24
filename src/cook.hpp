@@ -1,0 +1,35 @@
+/*
+** EPITECH PROJECT, 2023
+** B-CCP-400-TLS-4-1-theplazza-mickael1.peireto
+** File description:
+** cook
+*/
+
+#ifndef COOK_HPP_
+#define COOK_HPP_
+#include "kitchen.hpp"
+#include "pizza.hpp"
+#include <mutex>
+
+class Cook {
+    public:
+        Cook(kitchen_stock &stock, std::vector<std::pair<Pizza, Pizza_Status>> &Pizza, std::mutex &Pizza_mutex);
+        void get_pizza(void);
+        void run(void);
+        void cook_pizza_1(void);
+        void cook_pizza_2(void);
+        Pizza *pizza_1;
+        bool pizza_1_c;
+        Pizza *pizza_2;
+        bool pizza_2_c;
+        ~Cook();
+
+    protected:
+    private:
+        kitchen_stock *stock_s;
+        std::vector<std::pair<Pizza, Pizza_Status>> *Pizza_v;
+        std::mutex *Pizza_m;
+
+};
+
+#endif /* !COOK_HPP_ */

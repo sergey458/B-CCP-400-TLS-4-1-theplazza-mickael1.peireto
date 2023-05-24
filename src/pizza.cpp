@@ -110,123 +110,68 @@ bool Pizza::isPizzaReadyNow(void)
 
 
 
-bool Pizza::is_doughInThisPizza(void)
+bool Pizza::is_dough_needed(void)
 {
-    if (this->pizzaType == 1)
-        return true;
-    if (this->pizzaType == 2)
-        return true;
-    if (this->pizzaType == 4)
-        return true;
-    if (this->pizzaType == 8)
+    if (this->dough == 1)
         return true;
     return false;
 }
 
-bool Pizza::is_tomatoInThisPizza(void)
+bool Pizza::is_tomato_needed(void)
 {
-    if (this->pizzaType == 1)
-        return true;
-    if (this->pizzaType == 2)
-        return true;
-    if (this->pizzaType == 4)
-        return true;
-    if (this->pizzaType == 8)
+    if (this->tomato == 1)
         return true;
     return false;
 }
 
-bool Pizza::is_gruyereInThisPizza(void)
+bool Pizza::is_gruyere_needed(void)
 {
-    if (this->pizzaType == 1)
-        return true;
-    if (this->pizzaType == 2)
-        return true;
-    if (this->pizzaType == 4)
-        return true;
-    if (this->pizzaType == 8)
-        return false;
-    return false;
-}
-
-bool Pizza::is_hamInThisPizza(void)
-{
-    if (this->pizzaType == 1)
-        return true;
-    if (this->pizzaType == 2)
-        return false;
-    if (this->pizzaType == 4)
-        return false;
-    if (this->pizzaType == 8)
-        return false;
-    return false;
-}
-
-bool Pizza::is_mushroomsInThisPizza(void)
-{
-    if (this->pizzaType == 1)
-        return true;
-    if (this->pizzaType == 2)
-        return false;
-    if (this->pizzaType == 4)
-        return false;
-    if (this->pizzaType == 8)
-        return false;
-    return false;
-}
-
-bool Pizza::is_steakInThisPizza(void)
-{
-    if (this->pizzaType == 1)
-        return false;
-    if (this->pizzaType == 2)
-        return false;
-    if (this->pizzaType == 4)
-        return true;
-    if (this->pizzaType == 8)
-        return false;
-    return false;
-}
-
-bool Pizza::is_eggplantInThisPizza(void)
-{
-    if (this->pizzaType == 1)
-        return false;
-    if (this->pizzaType == 2)
-        return false;
-    if (this->pizzaType == 4)
-        return false;
-    if (this->pizzaType == 8)
+    if (this->gruyere == 1)
         return true;
     return false;
 }
 
-bool Pizza::is_goat_cheeseInThisPizza(void)
+bool Pizza::is_ham_needed(void)
 {
-    if (this->pizzaType == 1)
-        return false;
-    if (this->pizzaType == 2)
-        return false;
-    if (this->pizzaType == 4)
-        return false;
-    if (this->pizzaType == 8)
+    if (this->ham == 1)
         return true;
     return false;
 }
 
-bool Pizza::is_chief_loveInThisPizza(void)
+bool Pizza::is_mushrooms_needed(void)
 {
-    if (this->pizzaType == 1)
-        return false;
-    if (this->pizzaType == 2)
-        return false;
-    if (this->pizzaType == 4)
-        return false;
-    if (this->pizzaType == 8)
+    if (this->mushrooms == 1)
         return true;
     return false;
 }
 
+bool Pizza::is_steak_needed(void)
+{
+    if (this->steak == 1)
+        return true;
+    return false;
+}
+
+bool Pizza::is_eggplant_needed(void)
+{
+    if (this->eggplant == 1)
+        return true;
+    return false;
+}
+
+bool Pizza::is_goat_cheese_needed(void)
+{
+    if (this->goat_cheese == 1)
+        return true;
+    return false;
+}
+
+bool Pizza::is_chief_love_needed(void)
+{
+    if (this->chief_love == 1)
+        return true;
+    return false;
+}
 
 
 void Pizza::add_doughToPizza(void)
