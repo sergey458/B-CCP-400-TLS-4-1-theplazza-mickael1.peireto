@@ -15,6 +15,8 @@ kitchen::kitchen(int id, int cook_time, int nb_cook, int refill_time): stock(id)
     this->nb_cook = nb_cook;
     this->refill_time = refill_time;
 
+    debug = "debug";
+
     //Communication
     this->id = id;
     if (this->id > 9999) {
@@ -58,13 +60,35 @@ void kitchen::receive_message()
 //TODO: Modify this after merging branch
 void kitchen::handle_message()
 {
-    if (this->R_message_ == "Hello") {
-        this->K_message_ = "Hello";
-    } else if (this->R_message_ == "Bye") {
-        this->K_message_ = "Bye";
-    } else {
-        this->K_message_ = "Unknown message";
-    }
+    std::cout << "Quoi" << std::endl;
+    std::cout << this->debug << std::endl;
+    std::string nbCooks = std::to_string(this->nb_cook);
+    std::cout << "koubeh" << std::endl;
+    int nbIngredients = 0;
+    std::string strNbIngredients = "";
+
+    if (stock.get_dough() == true)
+        nbIngredients += 1;
+    if (stock.get_tomato() == true)
+        nbIngredients += 1;
+    if (stock.get_gruyere() == true)
+        nbIngredients += 1;
+    if (stock.get_ham() == true)
+        nbIngredients += 1;
+    if (stock.get_mushrooms() == true)
+        nbIngredients += 1;
+    if (stock.get_steak() == true)
+        nbIngredients += 1;
+    if (stock.get_eggplant() == true)
+        nbIngredients += 1;
+    if (stock.get_goat_cheese() == true)
+        nbIngredients += 1;
+    if (stock.get_chief_love() == true)
+        nbIngredients += 1;
+    strNbIngredients = std::to_string(nbIngredients);
+
+    if (this->R_message_ == "status")
+        this->K_message_ += "Kitchen n°" + std::to_string(this->id) + ": [Number of Chiefs: " + nbCooks + ", " + "Stock: " + strNbIngredients + "/" + std::to_string(stock.get_maxStock()) + "]";
 }
 
 void kitchen::send_message()
@@ -250,4 +274,9 @@ bool kitchen_stock::get_chief_love()
     }
     this->mutex_stock.unlock();
     return false;
+}
+
+int kitchen_stock::get_maxStock(void)
+{
+    return this->max_stock;
 }

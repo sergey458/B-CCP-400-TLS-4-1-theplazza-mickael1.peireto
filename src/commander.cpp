@@ -100,7 +100,8 @@ std::thread commander::commandThread(sem_t &command_dispatcher)
             std::string command = "";
             getline(std::cin, command);
             if (command == "status") {
-                FakeKitchen_n->handle_message();
+                //il faut créer une kitchen_n sinon ça seg
+                kitchen_n->handle_message();
                 continue;
             }
             if(this->isValid(command) == false) {
@@ -152,15 +153,12 @@ void commander::create_kitchen(int cook_time, int nb_cook, int refill_time)
     MyProcesses process;
     pid_t pid = process.fork();
     if (pid == 0) {
-        // std::cout << "Kitchen n°" << this->current_kitchen_id << " created" << std::endl;
-        // FakeKitchen_n = new FakeKitchen(this->current_kitchen_id);
-        // FakeKitchen_n->run();
-        kitchen kitchen_n(this->current_kitchen_id, cook_time, nb_cook, refill_time);
-        kitchen_n.run();
+        kitchen_n = new kitchen(this->current_kitchen_id, cook_time, nb_cook, refill_time);
+        kitchen_n->run();
         std::cout << "Kitchen n°" << this->current_kitchen_id << " destroyed" << std::endl;
         exit(0);
     } else {
         this->communicators.push_back(init_communicator(this->current_kitchen_id));
     }
-    delete FakeKitchen_n;
+    delete kitchen_n;
 }

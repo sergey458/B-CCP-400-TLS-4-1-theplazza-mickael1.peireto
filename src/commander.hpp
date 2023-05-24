@@ -16,7 +16,7 @@
 #include <mutex>
 #include <semaphore.h>
 #include "communicator.hpp"
-#include "fakekitchen.hpp"
+#include "kitchen.hpp"
 
 struct MyCommand {
     int nbr;
@@ -27,7 +27,7 @@ struct MyCommand {
 
 class commander {
     public:
-        FakeKitchen *FakeKitchen_n;
+        kitchen *kitchen_n;
         commander();
         std::thread commandThread(sem_t &command_dispatcher);
         bool isValid(std::string command);

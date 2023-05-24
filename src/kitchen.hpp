@@ -38,6 +38,7 @@ class kitchen_stock {
         bool get_eggplant();
         bool get_goat_cheese();
         bool get_chief_love();
+        int get_maxStock(void);
     private:
         int stock_dough;
         int stock_tomato;
@@ -82,6 +83,8 @@ class kitchen {
         int cook_time;
         int nb_cook;
         int refill_time;
+
+        std::string debug;
 
         //Cooks
         std::vector<cook_t *> cooks_threads;
