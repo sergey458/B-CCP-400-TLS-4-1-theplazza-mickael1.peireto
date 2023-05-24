@@ -20,7 +20,7 @@
 #include <sys/stat.h>
 #include <mqueue.h>
 #include <mutex>
-
+#include "encapsulation.hpp"
 #include "pizza.hpp"
 
 
@@ -48,7 +48,7 @@ class kitchen_stock {
         int stock_eggplant;
         int stock_goat_cheese;
         int stock_chief_love;
-        std::mutex mutex_stock;
+        MyMutex mutex_stock;
 
         int max_stock;
 };

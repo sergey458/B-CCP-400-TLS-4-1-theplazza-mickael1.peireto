@@ -11,7 +11,7 @@
 #include <mutex>
 #include "cook.hpp"
 
-Cook::Cook(kitchen_stock &stock, std::vector<std::pair<Pizza, Pizza_Status>> &pizza_v, std::mutex &pizza_m) {
+Cook::Cook(kitchen_stock &stock, std::vector<std::pair<Pizza, Pizza_Status>> &pizza_v, MyMutex &pizza_m) {
     this->stock_s = &stock;
     this->Pizza_v = &pizza_v;
     this->Pizza_m = &pizza_m;
