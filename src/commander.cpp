@@ -98,6 +98,10 @@ std::thread commander::commandThread(sem_t &command_dispatcher)
         while (true) {
             std::string command = "";
             getline(std::cin, command);
+            if (command == "status") {
+                FakeKitchen_n->handle_message();
+                continue;
+            }
             if(this->isValid(command) == false) {
                 std::cout << "Commande invalide" << std::endl;
                 continue;
@@ -146,11 +150,12 @@ void commander::create_kitchen()
     pid_t pid = fork();
     if (pid == 0) {
         std::cout << "Kitchen n°" << this->current_kitchen_id << " created" << std::endl;
-        FakeKitchen FakeKitchen_n(this->current_kitchen_id);
-        FakeKitchen_n.run();
+        FakeKitchen_n = new FakeKitchen(this->current_kitchen_id);
+        FakeKitchen_n->run();
         std::cout << "Kitchen n°" << this->current_kitchen_id << " destroyed" << std::endl;
         exit(0);
     } else {
         this->communicators.push_back(init_communicator(this->current_kitchen_id));
     }
+    delete FakeKitchen_n;
 }
