@@ -87,8 +87,8 @@ class kitchen {
         std::vector<cook_t *> cooks_threads;
 
         kitchen_stock stock;
-        std::vector<Pizza> pizza_list;
-        std::vector<Pizza_Status> pizza_status;
+
+        std::vector<std::pair<Pizza, Pizza_Status>> pizza_v;
 
         //Communication
             //Bool has to close
