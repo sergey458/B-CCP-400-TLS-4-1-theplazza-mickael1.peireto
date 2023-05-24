@@ -11,6 +11,7 @@ SRC = 	src/plazza.cpp	\
 		src/kitchen.cpp	\
 		src/communicator.cpp	\
 		src/pizza.cpp 		\
+		src/encapsulation.cpp	\
 
 FLAGS = -lrt -pthread
 		

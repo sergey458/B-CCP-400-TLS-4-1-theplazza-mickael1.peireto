@@ -21,8 +21,10 @@ class Cook {
         void cook_pizza_2(void);
         Pizza *pizza_1;
         bool pizza_1_c;
+        int pizza_1_index;
         Pizza *pizza_2;
         bool pizza_2_c;
+        int pizza_2_index;
         ~Cook();
 
     protected:

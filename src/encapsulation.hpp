@@ -5,6 +5,9 @@
 ** encapsulation
 */
 
+#ifndef ENCAPSULATION_HPP_
+#define ENCAPSULATION_HPP_
+
 #include <mutex>
 #include <condition_variable>
 #include <thread>
@@ -44,3 +47,5 @@ class MyConditionVariable {
         std::condition_variable cv;
         std::mutex mtx;
 };
+
+#endif /* !ENCAPSULATION_HPP_ */

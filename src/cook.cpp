@@ -19,6 +19,8 @@ Cook::Cook(kitchen_stock &stock, std::vector<std::pair<Pizza, Pizza_Status>> &pi
     pizza_2 = NULL;
     pizza_1_c = false;
     pizza_2_c = false;
+    get_pizza();
+    get_pizza();
 }
 
 void Cook::get_pizza(void)
@@ -30,10 +32,12 @@ void Cook::get_pizza(void)
             this->Pizza_v->at(i).second = COOKING;
             if (pizza_1 == NULL) {
                 pizza_1 = &this->Pizza_v->at(i).first;
+                pizza_1_index = i;
                 break;
             }
             if (pizza_2 == NULL) {
                 pizza_2 = &this->Pizza_v->at(i).first;
+                pizza_2_index = i;
                 break;
             }
         }
@@ -94,7 +98,21 @@ void Cook::cook_pizza_2(void)
 void Cook::run()
 {
     while (this->pizza_1 != NULL && this->pizza_2 != NULL) {
-        this->cook_pizza_1();
-        this->cook_pizza_2();
+        if (this->pizza_1_c == false)
+            this->cook_pizza_1();
+        else {
+            this->Pizza_m->lock();
+            this->Pizza_v->at(pizza_1_index).second = COOKED;
+            this->pizza_1 = NULL;
+            this->Pizza_m->unlock();
+        }
+        if (this->pizza_2_c == false)
+            this->cook_pizza_2();
+        else {
+            this->Pizza_m->lock();
+            this->Pizza_v->at(pizza_2_index).second = COOKED;
+            this->pizza_2 = NULL;
+            this->Pizza_m->unlock();
+        }
     }
 }
