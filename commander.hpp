@@ -38,6 +38,7 @@ class commander {
     protected:
     private:
         int current_kitchen_id = 0;
+        std::thread commander_thread;
         std::vector<MyCommand> commands;
         std::vector<std::unique_ptr<communicator>> communicators;
 
