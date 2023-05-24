@@ -103,6 +103,9 @@ class kitchen {
         char R_TO_K[9];
             //K_TO_R = kitchen to receiver
         char K_TO_R[9];
+
+        //Mutex
+        MyMutex mutex_kitchen;
 };
 
 
