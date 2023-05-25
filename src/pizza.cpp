@@ -8,6 +8,29 @@
 #include <unistd.h>
 #include "pizza.hpp"
 
+std::string Pizza::get_PizzaName(void) {
+    std::string str = "";
+    if (this->pizzaType == 1)
+        str += "Regina";
+    if (this->pizzaType == 2)
+        str += "Margarita";
+    if (this->pizzaType == 4)
+        str += "Americana";
+    if (this->pizzaType == 8)
+        str += "Fantasia";
+    if (this->pizzaSize == 1)
+        str += " S";
+    if (this->pizzaSize == 2)
+        str += " M";
+    if (this->pizzaSize == 4)
+        str += " L";
+    if (this->pizzaSize == 8)
+        str += " XL";
+    if (this->pizzaSize == 16)
+        str += " XXL";
+    return str;
+}
+
 Pizza::Pizza(PizzaType _pizzaType, PizzaSize _pizzaSize, int multiplier)
 {
     this->pizzaType = _pizzaType;

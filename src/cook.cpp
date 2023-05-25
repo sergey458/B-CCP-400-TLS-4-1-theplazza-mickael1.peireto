@@ -103,6 +103,7 @@ void Cook::run()
             this->cook_pizza_1();
         else {
             this->Pizza_m->my_lock();
+            std::cout << this->pizza_2->get_PizzaName() << " is cooked" << std::endl;
             this->Pizza_v->at(pizza_1_index).second = COOKED;
             this->pizza_1 = NULL;
             this->Pizza_m->my_unlock();
@@ -111,6 +112,7 @@ void Cook::run()
             this->cook_pizza_2();
         else {
             this->Pizza_m->my_lock();
+            std::cout << this->pizza_2->get_PizzaName() << " is cooked" << std::endl;
             this->Pizza_v->at(pizza_2_index).second = COOKED;
             this->pizza_2 = NULL;
             this->Pizza_m->my_unlock();

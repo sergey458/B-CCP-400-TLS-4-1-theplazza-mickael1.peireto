@@ -52,6 +52,7 @@ class Pizza {
         bool areAllIngredientsInPizza(void);
         void start_cooking(void);
         bool isPizzaReadyNow(void);
+        std::string get_PizzaName(void);
 
         bool is_dough_needed(void);
         bool is_tomato_needed(void);
