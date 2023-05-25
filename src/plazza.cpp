@@ -34,8 +34,16 @@ int help(int ac, char **av)
     std::cout << std::endl;
     std::cout << "DESCRIPTION" << std::endl;
     std::cout << "\tmultiplier\tfor the cooking time of the pizzas" << std::endl;
-    std::cout << "\tnbCooks\tnumber of cooks per kitchen" << std::endl;
+    std::cout << "\tnbCooks\t\tnumber of cooks per kitchen" << std::endl;
     std::cout << "\tmilliSeconds\ttime needed to refill kitchen's stock of ingredients" << std::endl;
+    std::cout << std::endl;
+    std::cout << "COMMANDS" << std::endl;
+    std::cout << "\tS := TYPE SIZE NUMBER [; TYPE SIZE NUMBER ]" << std::endl;
+    std::cout << "\tTYPE := [a..zA..Z ]+" << std::endl;
+    std::cout << "\tSIZE := S|M|L|XL|XXL" << std::endl;
+    std::cout << "\tNUMBER := x[1..9][0..9]" << std::endl;
+    std::cout << "\tstatus\tstatus of kitchen's cooks and stocks" << std::endl;
+    std::cout << "\texit\texit program" << std::endl;
     return 0;
 }
 
