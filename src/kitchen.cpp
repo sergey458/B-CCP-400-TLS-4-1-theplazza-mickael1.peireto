@@ -8,8 +8,11 @@
 #include "kitchen.hpp"
 #include "encapsulation.hpp"
 #include "cook.hpp"
+#include "pizza.hpp"
 #include <semaphore.h>
 #include <thread>
+
+#include <bits/stdc++.h>
 
 kitchen::kitchen(int id, int cook_time, int nb_cook, int refill_time): stock(id)
 {
@@ -277,4 +280,46 @@ bool kitchen_stock::get_chief_love()
 int kitchen_stock::get_maxStock(void)
 {
     return this->max_stock;
+}
+
+void kitchen::add_pizza_to_order_to_pizza_v(std::string Pizza)
+{
+    std::stringstream stst(Pizza);  
+    std::string word = "";
+    std::string strTPizza = "";
+    std::string strSPizza = "";
+    int i = 0;
+    int iTPizza = 0;
+    int iSPizza = 0;
+
+    while (stst >> word) {
+        if (i == 0)
+            strTPizza = word;
+        if (i == 1)
+            strSPizza = word;
+        i += 1;
+    }
+    if (strTPizza == "regina")
+        iTPizza = 1;
+    if (strTPizza == "margarita")
+        iTPizza = 2;
+    if (strTPizza == "americana")
+        iTPizza = 4;
+    if (strTPizza == "fantasia")
+        iTPizza = 8;
+
+    if (strSPizza == "S")
+        iTPizza = 1;
+    if (strSPizza == "M")
+        iTPizza = 2;
+    if (strSPizza == "L")
+        iTPizza = 4;
+    if (strSPizza == "XL")
+        iTPizza = 8;
+    if (strSPizza == "XXL")
+        iTPizza = 16;
+
+    //Pizza *ptrPizza = NULL;
+    //ptrPizza = new Pizza(iTPizza, iSPizza, cook_time);
+    //this->pizza_v.emplace_back(7, 8);
 }
