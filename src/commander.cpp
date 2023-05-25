@@ -231,10 +231,8 @@ void commander::create_kitchen(int cook_time, int nb_cook, int refill_time)
 {
     
     this->current_kitchen_id += 1;
-    // L'encapsulation ici ne fonctionne pas et segfault
-    // MyProcesses process;
-    // pid_t pid = process.fork();
-    pid_t pid = fork();
+    MyProcesses process;
+    pid_t pid = process.my_fork();
     if (pid == 0) {
         std::cout << "pid 0" << this->current_kitchen_id << std::endl;
         std::cout << "Kitchen n°" << this->current_kitchen_id << " created" << std::endl;

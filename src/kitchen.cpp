@@ -62,9 +62,9 @@ void kitchen::create_cook()
 {
     Cook cook(this->stock, this->pizza_v, this->mutex_kitchen, this->working_cooks);
     std::thread thread(&Cook::run, &cook);
-    this->mutex_kitchen.lock();
+    this->mutex_kitchen.my_lock();
     this->working_cooks++;
-    this->mutex_kitchen.unlock();
+    this->mutex_kitchen.my_unlock();
 }
 
 void kitchen::send_status()
@@ -153,7 +153,7 @@ std::string kitchen_stock::get_stock()
 
 void kitchen_stock::refill()
 {
-    this->mutex_stock.lock();
+    this->mutex_stock.my_lock();
     this->stock_dough = this->max_stock;
     this->stock_tomato = this->max_stock;
     this->stock_gruyere = this->max_stock;
@@ -163,114 +163,114 @@ void kitchen_stock::refill()
     this->stock_eggplant = this->max_stock;
     this->stock_goat_cheese = this->max_stock;
     this->stock_chief_love = this->max_stock;
-    this->mutex_stock.unlock();
+    this->mutex_stock.my_unlock();
 }
 
 bool kitchen_stock::get_dough()
 {
-    this->mutex_stock.lock();
+    this->mutex_stock.my_lock();
     if (this->stock_dough > 0) {
         this->stock_dough--;
-        this->mutex_stock.unlock();
+        this->mutex_stock.my_unlock();
         return true;
     }
-    this->mutex_stock.unlock();
+    this->mutex_stock.my_unlock();
     return false;
 }
 
 bool kitchen_stock::get_tomato()
 {
-    this->mutex_stock.lock();
+    this->mutex_stock.my_lock();
     if (this->stock_tomato > 0) {
         this->stock_tomato--;
-        this->mutex_stock.unlock();
+        this->mutex_stock.my_unlock();
         return true;
     }
-    this->mutex_stock.unlock();
+    this->mutex_stock.my_unlock();
     return false;
 }
 
 bool kitchen_stock::get_gruyere()
 {
-    this->mutex_stock.lock();
+    this->mutex_stock.my_lock();
     if (this->stock_gruyere > 0) {
         this->stock_gruyere--;
-        this->mutex_stock.unlock();
+        this->mutex_stock.my_unlock();
         return true;
     }
-    this->mutex_stock.unlock();
+    this->mutex_stock.my_unlock();
     return false;
 }
 
 bool kitchen_stock::get_ham()
 {
-    this->mutex_stock.lock();
+    this->mutex_stock.my_lock();
     if (this->stock_ham > 0) {
         this->stock_ham--;
-        this->mutex_stock.unlock();
+        this->mutex_stock.my_unlock();
         return true;
     }
-    this->mutex_stock.unlock();
+    this->mutex_stock.my_unlock();
     return false;
 }
 
 bool kitchen_stock::get_mushrooms()
 {
-    this->mutex_stock.lock();
+    this->mutex_stock.my_lock();
     if (this->stock_mushrooms > 0) {
         this->stock_mushrooms--;
-        this->mutex_stock.unlock();
+        this->mutex_stock.my_unlock();
         return true;
     }
-    this->mutex_stock.unlock();
+    this->mutex_stock.my_unlock();
     return false;
 }
 
 bool kitchen_stock::get_steak()
 {
-    this->mutex_stock.lock();
+    this->mutex_stock.my_lock();
     if (this->stock_steak > 0) {
         this->stock_steak--;
-        this->mutex_stock.unlock();
+        this->mutex_stock.my_unlock();
         return true;
     }
-    this->mutex_stock.unlock();
+    this->mutex_stock.my_unlock();
     return false;
 }
 
 bool kitchen_stock::get_eggplant()
 {
-    this->mutex_stock.lock();
+    this->mutex_stock.my_lock();
     if (this->stock_eggplant > 0) {
         this->stock_eggplant--;
-        this->mutex_stock.unlock();
+        this->mutex_stock.my_unlock();
         return true;
     }
-    this->mutex_stock.unlock();
+    this->mutex_stock.my_unlock();
     return false;
 }
 
 bool kitchen_stock::get_goat_cheese()
 {
-    this->mutex_stock.lock();
+    this->mutex_stock.my_lock();
     if (this->stock_goat_cheese > 0) {
         this->stock_goat_cheese--;
-        this->mutex_stock.unlock();
+        this->mutex_stock.my_unlock();
         return true;
     }
-    this->mutex_stock.unlock();
+    this->mutex_stock.my_unlock();
     return false;
 }
 
 bool kitchen_stock::get_chief_love()
 {
-    this->mutex_stock.lock();
+    this->mutex_stock.my_lock();
     if (this->stock_chief_love > 0) {
         this->stock_chief_love--;
-        this->mutex_stock.unlock();
+        this->mutex_stock.my_unlock();
         return true;
     }
-    this->mutex_stock.unlock();
+    this->mutex_stock.my_unlock();
     return false;
 }
 
