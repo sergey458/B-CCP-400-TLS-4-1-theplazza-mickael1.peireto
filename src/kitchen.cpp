@@ -14,7 +14,7 @@
 kitchen::kitchen(int id, int cook_time, int nb_cook, int refill_time): stock(id)
 {
     this->id = id;
-    std::cout << "Kitchen " << id << " created" << std::endl;
+    std::cout << "Kitchen " << this->id << " created" << std::endl;
     this->cook_time = cook_time;
     this->nb_cook = nb_cook;
     this->refill_time = refill_time;
@@ -23,7 +23,6 @@ kitchen::kitchen(int id, int cook_time, int nb_cook, int refill_time): stock(id)
     debug = "debug";
 
     //Communication
-    this->id = id;
     if (this->id > 9999) {
         std::cout << "Kitchen id is too big" << std::endl;
         exit(84);
@@ -41,18 +40,18 @@ void kitchen::receive_message()
 	// std::cout << "Listening to " <<this->R_TO_K << std::endl;
 	mq = mq_open(this->R_TO_K,O_RDONLY);
 	if (mq == -1) {
-		std::cout << "[ERROR] Kitchen " << id_ << " mq_open failed" << std::endl;
+		std::cout << "[ERROR] Kitchen " << this->id << " mq_open failed" << std::endl;
         return;
 	}
 	// std::cout << "Kitchen " << id_ << " is listening" << std::endl;
 	while (1) {
 		returned = mq_receive(mq, buffer, 1024, NULL);
 		if (returned != -1) {
-            std::cout << "{Kitchen}[DEBUG] Kitchen n°" << id_ << " received: " << buffer << std::endl;
+            std::cout << "{Kitchen}[DEBUG] Kitchen n°" << this->id << " received: " << buffer << std::endl;
             this->R_message_ = buffer;
             this->handle_message();
 		} else { //If an error occured or if the message is empty break the loop
-			std::cout << "[ERROR] Kitchen " << id_ << " mq_receive failed" << std::endl;
+			std::cout << "[ERROR] Kitchen " << this->id << " mq_receive failed" << std::endl;
 		}
 	}
 	mq_close(mq);
@@ -79,7 +78,6 @@ void kitchen::handle_message()
     // std::cout << this->debug << std::endl;
     // std::string nbCooks = std::to_string(this->nb_cook);
 
-   
     if (this->R_message_ == "status") {
         this->send_status();
     }
@@ -98,7 +96,7 @@ void kitchen::send_message()
 
 	mq = mq_open(K_TO_R, O_CREAT | O_WRONLY, 0644, &attr);
 	if (mq == -1) {
-		std::cout << "[ERROR] Kitchen " << id_ << " mq_open failed" << std::endl;
+		std::cout << "[ERROR] Kitchen " << this->id << " mq_open failed" << std::endl;
         return;
 	}
 	while (1) {

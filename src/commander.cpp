@@ -123,6 +123,7 @@ std::thread commander::commandThread(sem_t &command_dispatcher)
                 std::cout << "Commande invalide" << std::endl;
                 continue;
             } else {
+                std::cout << "Acces a handle command" << std::endl;
                 // sem_post(&command_dispatcher);
                 this->handle_command(this->split_command(command));
                 
@@ -163,12 +164,17 @@ void commander::send_to_free_cook(std::string command)
 void commander::handle_command(std::vector<std::string> commands)
 {
     for (int i = 0; i < commands.size(); i++) {
-        if (this->open_kitchen() == 0)
+        std::cout << "Commande : " << commands[i] << std::endl;
+        if (this->open_kitchen() == 0) {
+            std::cout << "CASE 1" << std::endl;
             this->create_kitchen(this->cook_time, this->nb_cook, this->refill_time);
-        else if (this->get_free_cook() == 0) {
+            this->message_to_one(commands[i], this->current_kitchen_id);
+        } else if (this->get_free_cook() == 0) {
+            std::cout << "CASE 2" << std::endl;
             this->create_kitchen(this->cook_time, this->nb_cook, this->refill_time);
             this->message_to_one(commands[i], this->current_kitchen_id);
         } else {
+            std::cout << "CASE 3" << std::endl;
             this->send_to_free_cook(commands[i]);
             ;
         }
@@ -230,12 +236,14 @@ void commander::create_kitchen(int cook_time, int nb_cook, int refill_time)
     // pid_t pid = process.fork();
     pid_t pid = fork();
     if (pid == 0) {
+        std::cout << "pid 0" << this->current_kitchen_id << std::endl;
         std::cout << "Kitchen n°" << this->current_kitchen_id << " created" << std::endl;
         kitchen kitchen_n(this->current_kitchen_id, cook_time, nb_cook, refill_time);
         kitchen_n.run();    
         std::cout << "Kitchen n°" << this->current_kitchen_id << " destroyed" << std::endl;
         exit(0);
     } else {
+        std::cout << "pid parent" << this->current_kitchen_id << std::endl;
         this->communicators.push_back(init_communicator(this->current_kitchen_id, this->nb_cook));
     }
     

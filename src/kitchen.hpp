@@ -100,8 +100,7 @@ class kitchen {
         //Communication
             //Bool has to close
         bool has_to_close = false;
-            //Kitchen id
-        int id_;
+
             //Message received from the receiver
         std::string R_message_;
             //Message to send to the receiver
