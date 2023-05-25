@@ -39,8 +39,8 @@ int main(int ac, char **av)
     if (checkargs(ac, av) == 84)
         return (84);
     int cooks = atoi(av[1]);
-    int time = atoi(av[0]);
-    int stock = atoi(av[2]);
+    int time = atoi(av[2]);
+    int stock = atoi(av[3]);
 
     commander *cmd = new commander(cooks, time, stock);
     // receiver *rcv = new receiver(cmd, cooks, stock);

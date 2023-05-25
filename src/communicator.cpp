@@ -49,6 +49,9 @@ bool communicator::get_is_open()
 
 int communicator::get_free_cooks()
 {
+    if (this->free_cooks_ < 0) {
+        this->free_cooks_ = 0;
+    }
     return this->free_cooks_;
 }
 
@@ -59,7 +62,7 @@ std::string communicator::receive()
 
     returned = mq_receive(mq_K_TO_R, buffer, 1024, NULL);
     if (returned != -1) {
-        std::cout << "{Communicator}[DEBUG] Kitchen n°" << id_ << " received: " << buffer << std::endl;
+        // std::cout << "{Communicator}[DEBUG] Kitchen n°" << id_ << " received: " << buffer << std::endl;
         this->R_message_ = buffer;
         if (this->R_message_ == "exit") {
             this->is_open = false;
@@ -77,11 +80,11 @@ int communicator::get_id()
 
 void communicator::send(std::string message)
 {
-    std::cout << "{Communicator}[DEBUG] Kitchen n°" << id_ << " sent: " << message << std::endl;
+    // std::cout << "{Communicator}[DEBUG] Kitchen n°" << id_ << " sent: " << message << std::endl;
     if (message == "exit") {
         this->is_open = false;
     } else if (message != "status") {
-        std::cout << "Current free cooks: " << this->free_cooks_ << std::endl;
+        // std::cout << "Current free cooks: " << this->free_cooks_ << std::endl;
         this->free_cooks_--;
     }
     mq_send(mq_R_TO_K, message.c_str(), 1024, 0);

@@ -17,7 +17,6 @@
 kitchen::kitchen(int id, int cook_time, int nb_cook, int refill_time): stock(id)
 {
     this->id = id;
-    std::cout << "Kitchen " << this->id << " created" << std::endl;
     this->cook_time = cook_time;
     this->nb_cook = nb_cook;
     this->refill_time = refill_time;
@@ -50,7 +49,7 @@ void kitchen::receive_message()
 	while (1) {
 		returned = mq_receive(mq, buffer, 1024, NULL);
 		if (returned != -1) {
-            std::cout << "{Kitchen}[DEBUG] Kitchen n°" << this->id << " received: " << buffer << std::endl;
+            // std::cout << "{Kitchen}[DEBUG] Kitchen n°" << this->id << " received: " << buffer << std::endl;
             this->R_message_ = buffer;
             this->handle_message();
 		} else { //If an error occured or if the message is empty break the loop
