@@ -9,6 +9,7 @@
 #include "encapsulation.hpp"
 #include "cook.hpp"
 #include "pizza.hpp"
+#include <cstdlib>
 #include <semaphore.h>
 #include <thread>
 
@@ -73,6 +74,7 @@ void kitchen::send_status()
 {
     std::string strNbIngredients = stock.get_stock();
     this->K_message_ = strNbIngredients;
+    this->send_message();
 }
 
 void kitchen::handle_message()
@@ -86,12 +88,13 @@ void kitchen::handle_message()
     }
     else if (this->R_message_ == "close") {
         this->has_to_close = true;
+        exit(0);
     }
     else {
         add_pizza_to_order_to_pizza_v(this->R_message_);
-        if (this->working_cooks < this->nb_cook) {
-            this->create_cook();
-        }
+        // if (this->working_cooks < this->nb_cook) {
+        //     this->create_cook();
+        // }
     }
 }
 

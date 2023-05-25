@@ -117,10 +117,10 @@ bool commander::isValid(std::string command) {
                 return false;
             }
         }
-        if (v[i + 2].size() > 4)
+        if (v[i + 2].size() > 4) {
             std::cout << "Error: to many arguments" << std::endl;
             return false;
-        
+        }
     }
     commands.push_back(c);
     return true;
@@ -148,6 +148,10 @@ std::thread commander::commandThread(sem_t &command_dispatcher)
             if (command == "status") {
                 this->message_to_all("status");
                 continue;
+            }
+            if (command == "exit") {
+                this->message_to_all("close");
+                break;
             }
             if(this->isValid(command) == false) {
                 continue;
@@ -193,14 +197,16 @@ void commander::handle_command(std::vector<std::string> commands)
 {
     for (int i = 0; i < commands.size(); i++) {
         if (this->open_kitchen() == 0) {
+            std::cout << "No kitchen open, creating one" << std::endl;
             this->create_kitchen(this->cook_time, this->nb_cook, this->refill_time);
             this->message_to_one(commands[i], this->current_kitchen_id);
         } else if (this->get_free_cook() != 0) {
+            std::cout << "Sending command to a free cook" << std::endl;
             this->send_to_free_cook(commands[i]);
         } else {
+            std::cout << "No free cook, creating a new kitchen" << std::endl;
             this->create_kitchen(this->cook_time, this->nb_cook, this->refill_time);
             this->message_to_one(commands[i], this->current_kitchen_id);
-            ;
         }
     }
 }
@@ -209,9 +215,9 @@ std::vector<std::string> commander::split_commands(void)
 {
     std::vector<std::string> res;
 
-    for (int i = 0; i < this->commands.size(); i++) {
-        std::cout << "Commande : " << this->commands[i].type << " " << this->commands[i].size << " " << this->commands[i].nbr << std::endl;
-    }
+    // for (int i = 0; i < this->commands.size(); i++) {
+    //     std::cout << "Commande : " << this->commands[i].type << " " << this->commands[i].size << " " << this->commands[i].nbr << std::endl;
+    // }
 
     for (int i = 0; i < this->commands.size(); i++) {
         for (int j = 0; j < this->commands[i].nbr; j++) {
@@ -219,6 +225,10 @@ std::vector<std::string> commander::split_commands(void)
             res.push_back(tmp);
         }
     }
+    //DEBUG Display res
+    // for (int i = 0; i < res.size(); i++) {
+    //     std::cout << "DEBUG: res " << res[i] << std::endl;
+    // }
     return res;
 }
 
@@ -233,12 +243,16 @@ void commander::message_to_all(std::string message)
     for (int i = 0; i < this->communicators.size(); i++) {
         this->communicators[i]->send(message);
     }
+    if (message == "status") {
+        this->receive_from_all();
+    }
 }
 
 void commander::message_to_one(std::string message, int id)
 {
     for (int i = 0; i < this->communicators.size(); i++) {
         if (this->communicators[i]->get_id() == id) {
+            std::cout << "Sending to kitchen n°" << id << " : " << message << "\n" << std::endl;
             this->communicators[i]->send(message);
         }
     }
@@ -253,8 +267,8 @@ void commander::receive_from_all()
 
 void commander::create_kitchen(int cook_time, int nb_cook, int refill_time)
 {
-    
     this->current_kitchen_id += 1;
+    std::cout << "Creating kitchen n°" << this->current_kitchen_id << std::endl;
     MyProcesses process;
     pid_t pid = process.my_fork();
     if (pid == 0) {
@@ -264,5 +278,4 @@ void commander::create_kitchen(int cook_time, int nb_cook, int refill_time)
     } else {
         this->communicators.push_back(init_communicator(this->current_kitchen_id, this->nb_cook));
     }
-    
 }
