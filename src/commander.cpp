@@ -56,6 +56,7 @@ bool commander::isValid(std::string command) {
     if (v.size() % 3 != 0)
         return false;
     MyCommand c;
+    commands.clear();
     for (int i = 0; i < v.size(); i += 3) {
         if (toLowerCase(v[i]) != "margarita" && toLowerCase(v[i]) != "regina" && toLowerCase(v[i]) != "americana" && toLowerCase(v[i]) != "fantasia")
             return false;
@@ -69,6 +70,8 @@ bool commander::isValid(std::string command) {
             return false;
         if (v[i + 2].size() == 2) {
             c.nbr = v[i + 2][1] - '0';
+            commands.push_back(c);
+            return true;
         }
         if (v[i + 2].size() > 2) {
             if (v[i + 2][2] == ';' && v[i + 2].size() == 3) {
