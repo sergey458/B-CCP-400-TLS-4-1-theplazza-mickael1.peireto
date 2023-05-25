@@ -78,7 +78,7 @@ class kitchen {
         void send_status();
         void create_cook();
         void run();
-        void add_pizza_to_order_to_pizza_v(std::string Pizza);
+        void add_pizza_to_order_to_pizza_v(std::string strPizzaT);
         ~kitchen() = default;
     protected:
     private:

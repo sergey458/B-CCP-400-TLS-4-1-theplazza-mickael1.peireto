@@ -281,9 +281,9 @@ int kitchen_stock::get_maxStock(void)
     return this->max_stock;
 }
 
-void kitchen::add_pizza_to_order_to_pizza_v(std::string Pizza)
+void kitchen::add_pizza_to_order_to_pizza_v(std::string strPizzaT)
 {
-    std::stringstream stst(Pizza);  
+    std::stringstream stst(strPizzaT);  
     std::string word = "";
     std::string strTPizza = "";
     std::string strSPizza = "";
@@ -298,27 +298,30 @@ void kitchen::add_pizza_to_order_to_pizza_v(std::string Pizza)
             strSPizza = word;
         i += 1;
     }
+
+    PizzaType pizzaT;
+    PizzaSize pizzaS;
+    Pizza_Status pizzaSt = NOT_COOKED;
+
     if (strTPizza == "regina")
-        iTPizza = 1;
+        PizzaType pizzaT = Regina;
     if (strTPizza == "margarita")
-        iTPizza = 2;
+        PizzaType pizzaT = Margarita;
     if (strTPizza == "americana")
-        iTPizza = 4;
+        PizzaType pizzaT = Americana;
     if (strTPizza == "fantasia")
-        iTPizza = 8;
+        PizzaType pizzaT = Fantasia;
 
     if (strSPizza == "S")
-        iTPizza = 1;
+        PizzaSize pizzaS = S;
     if (strSPizza == "M")
-        iTPizza = 2;
+        PizzaSize pizzaS = M;
     if (strSPizza == "L")
-        iTPizza = 4;
+        PizzaSize pizzaS = L;
     if (strSPizza == "XL")
-        iTPizza = 8;
+        PizzaSize pizzaS = XL;
     if (strSPizza == "XXL")
-        iTPizza = 16;
+        PizzaSize pizzaS = XXL;
 
-    //Pizza *ptrPizza = NULL;
-    //ptrPizza = new Pizza(iTPizza, iSPizza, cook_time);
-    //this->pizza_v.emplace_back(7, 8);
+    this->pizza_v.emplace_back(Pizza(pizzaT, pizzaS, cook_time), pizzaSt);
 }
