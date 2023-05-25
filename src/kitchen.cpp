@@ -80,8 +80,18 @@ void kitchen::handle_message()
     // std::cout << this->debug << std::endl;
     // std::string nbCooks = std::to_string(this->nb_cook);
 
+    
     if (this->R_message_ == "status") {
         this->send_status();
+    }
+    else if (this->R_message_ == "close") {
+        this->has_to_close = true;
+    }
+    else {
+        add_pizza_to_order_to_pizza_v(this->R_message_);
+        if (this->working_cooks < this->nb_cook) {
+            this->create_cook();
+        }
     }
 }
 
