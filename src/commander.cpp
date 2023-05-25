@@ -53,22 +53,41 @@ std::string toLowerCase(const std::string& str) {
 
 bool commander::isValid(std::string command) {
     std::vector<std::string> v = split(command, " ");
-    if (v.size() % 3 != 0)
+    if (v.size() % 3 != 0) {
+        std::cout << "Error: wrong number of arguments" << std::endl;
         return false;
+    }
+    if (!command.empty()) {
+        if (command[command.size() - 1] == ';') {
+            std::cout << "Error: your command must not end by ';'";
+        }
+    }
     MyCommand c;
     commands.clear();
     for (int i = 0; i < v.size(); i += 3) {
-        if (toLowerCase(v[i]) != "margarita" && toLowerCase(v[i]) != "regina" && toLowerCase(v[i]) != "americana" && toLowerCase(v[i]) != "fantasia")
+        if (toLowerCase(v[i]) != "margarita" && toLowerCase(v[i]) != "regina" && toLowerCase(v[i]) != "americana" && toLowerCase(v[i]) != "fantasia") {
+            std::cout << "Error: 1st argument should be a pizza (Margarita, Regina, Americana, Fantasia)" << std::endl;
             return false;
+        }
         c.type = v[i];
-        if (v[i + 1] != "S" && v[i + 1] != "M" & v[i + 1] != "L" && v[i + 1] != "XL" && v[i + 1] != "XXL")
+        if (v[i + 1] != "S" && v[i + 1] != "M" & v[i + 1] != "L" && v[i + 1] != "XL" && v[i + 1] != "XXL") {
+            std::cout << "Error: 2nd argument should be a size (S, M, L, XL, XXL)" << std::endl;
             return false;
+        }
         c.size = v[i + 1];
-        if (v[i + 2][0] != 'x')
+        if (v[i + 2][0] != 'x') {
+            std::cout << "Error: you must use 'x' before put a number of pizza" << std::endl;
             return false;
-        if (isdigit(v[i + 2][1]) == false)
+        }
+        if (isdigit(v[i + 2][1]) == false) {
+            std::cout << "Error: 3rd argument should be a digit or number" << std::endl;
             return false;
+        }
         if (v[i + 2].size() == 2) {
+            if (v[i + 2][1] - '0' == 0) {
+                std::cout << "Error: you can't order 0 pizza" << std::endl;
+                return false;
+            }
             c.nbr = v[i + 2][1] - '0';
             commands.push_back(c);
             return true;
@@ -79,8 +98,14 @@ bool commander::isValid(std::string command) {
                 commands.push_back(c);
                 continue;
             }
-            if (isdigit(v[i + 2][2]) == false)
+            if (isdigit(v[i + 2][2]) == false) {
+                std::cout << "Error: 3rd argument should be a digit or number" << std::endl;
                 return false;
+            }
+        }
+        if  ((v[i + 2][1] - '0') * 10 + (v[i + 2][2] - '0') == 0) {
+            std::cout << "Error: you cant order 0 pizza";
+            return false;
         }
         c.nbr = (v[i + 2][1] - '0') * 10 + (v[i + 2][2] - '0');
         if (v[i + 2].size() == 4) {
@@ -88,10 +113,12 @@ bool commander::isValid(std::string command) {
                 commands.push_back(c);
                 continue;
             } else {
+                std::cout << "Error: the number of pizza to order is beetween 1 and 100" << std::endl;
                 return false;
             }
         }
         if (v[i + 2].size() > 4)
+            std::cout << "Error: to many arguments" << std::endl;
             return false;
         
     }
@@ -123,7 +150,6 @@ std::thread commander::commandThread(sem_t &command_dispatcher)
                 continue;
             }
             if(this->isValid(command) == false) {
-                std::cout << "Commande invalide" << std::endl;
                 continue;
             } else {
                 // sem_post(&command_dispatcher);
