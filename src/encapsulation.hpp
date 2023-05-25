@@ -11,13 +11,14 @@
 #include <mutex>
 #include <condition_variable>
 #include <thread>
+#include <unistd.h>
 #include <cstdlib>
 
 class MyMutex {
     public:
-        void lock();
-        void unlock();
-        bool try_lock();
+        void my_lock();
+        void my_unlock();
+        bool my_try_lock();
     protected:
     private:
         std::mutex mtx;
@@ -25,8 +26,8 @@ class MyMutex {
 
 class MyThreads {
     public:
-        void join();
-        void detach();
+        void my_join();
+        void my_detach();
     protected:
     private:
         std::thread thread;
@@ -34,14 +35,14 @@ class MyThreads {
 
 class MyProcesses {
     public:
-        pid_t fork();
+        pid_t my_fork();
 };
 
 class MyConditionVariable {
     public:
-        void wait(std::unique_lock<std::mutex> &lock);
-        void notify_one();
-        void notify_all();
+        void my_wait(std::unique_lock<std::mutex> &lock);
+        void my_notify_one();
+        void my_notify_all();
     protected:
     private:
         std::condition_variable cv;

@@ -7,47 +7,47 @@
 
 #include "encapsulation.hpp"
 
-void MyConditionVariable::wait(std::unique_lock<std::mutex> &lock)
+void MyConditionVariable::my_wait(std::unique_lock<std::mutex> &lock)
 {
     cv.wait(lock);
 }
 
-void MyConditionVariable::notify_one()
+void MyConditionVariable::my_notify_one()
 {
     cv.notify_one();
 }
 
-void MyConditionVariable::notify_all()
+void MyConditionVariable::my_notify_all()
 {
     cv.notify_all();
 }
 
-void MyMutex::lock()
+void MyMutex::my_lock()
 {
     mtx.lock();
 }
 
-void MyMutex::unlock()
+void MyMutex::my_unlock()
 {
     mtx.unlock();
 }
 
-bool MyMutex::try_lock()
+bool MyMutex::my_try_lock()
 {
     return mtx.try_lock();
 }
 
-void MyThreads::join()
+void MyThreads::my_join()
 {
     thread.join();
 }
 
-void MyThreads::detach()
+void MyThreads::my_detach()
 {
     thread.detach();
 }
 
-pid_t MyProcesses::fork()
+pid_t MyProcesses::my_fork()
 {
     return fork();
 }
