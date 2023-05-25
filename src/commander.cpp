@@ -116,7 +116,7 @@ std::thread commander::commandThread(sem_t &command_dispatcher)
             std::string command = "";
             getline(std::cin, command);
             if (command == "status") {
-                this->message_to_all("status");                
+                this->message_to_all("status");
                 continue;
             }
             if(this->isValid(command) == false) {
@@ -125,7 +125,7 @@ std::thread commander::commandThread(sem_t &command_dispatcher)
             } else {
                 std::cout << "Acces a handle command" << std::endl;
                 // sem_post(&command_dispatcher);
-                this->handle_command(this->split_command(command));
+                this->handle_command(this->split_commands());
                 
             }
         }
@@ -154,7 +154,7 @@ void commander::send_to_free_cook(std::string command)
     for (int i = 0; i < this->communicators.size(); i++) {
         if (this->communicators[i]->get_is_open()) {
             if (this->communicators[i]->get_free_cooks() != 0) {
-                this->message_to_one(command, i);
+                this->message_to_one(command, i + 1);
                 return;
             }
         }
@@ -169,16 +169,36 @@ void commander::handle_command(std::vector<std::string> commands)
             std::cout << "CASE 1" << std::endl;
             this->create_kitchen(this->cook_time, this->nb_cook, this->refill_time);
             this->message_to_one(commands[i], this->current_kitchen_id);
-        } else if (this->get_free_cook() == 0) {
+        }
+        std::cout << "Not case 1 :return free cook" << get_free_cook() << std::endl; 
+        if (this->get_free_cook() != 0) {
+            this->send_to_free_cook(commands[i]);
             std::cout << "CASE 2" << std::endl;
-            this->create_kitchen(this->cook_time, this->nb_cook, this->refill_time);
-            this->message_to_one(commands[i], this->current_kitchen_id);
+
         } else {
             std::cout << "CASE 3" << std::endl;
-            this->send_to_free_cook(commands[i]);
+            this->create_kitchen(this->cook_time, this->nb_cook, this->refill_time);
+            this->message_to_one(commands[i], this->current_kitchen_id);
             ;
         }
     }
+}
+
+std::vector<std::string> commander::split_commands(void)
+{
+    std::vector<std::string> res;
+
+    for (int i = 0; i < this->commands.size(); i++) {
+        std::cout << "Commande : " << this->commands[i].type << " " << this->commands[i].size << " " << this->commands[i].nbr << std::endl;
+    }
+
+    for (int i = 0; i < this->commands.size(); i++) {
+        for (int j = 0; j < this->commands[i].nbr; j++) {
+            std::string tmp = this->commands[i].type + " " + this->commands[i].size;
+            res.push_back(tmp);
+        }
+    }
+    return res;
 }
 
 std::vector<std::string> commander::split_command(std::string command)

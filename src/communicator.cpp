@@ -81,6 +81,7 @@ void communicator::send(std::string message)
     if (message == "exit") {
         this->is_open = false;
     } else if (message != "status") {
+        std::cout << "Current free cooks: " << this->free_cooks_ << std::endl;
         this->free_cooks_--;
     }
     mq_send(mq_R_TO_K, message.c_str(), 1024, 0);

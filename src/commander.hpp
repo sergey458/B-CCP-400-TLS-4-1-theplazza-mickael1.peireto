@@ -43,6 +43,7 @@ class commander {
         int open_kitchen();
         int get_free_cook();
         std::vector<std::string> split_command(std::string command);
+        std::vector<std::string> split_commands(void);
         void handle_command(std::vector<std::string> commands);
         void send_to_free_cook(std::string command);
 
